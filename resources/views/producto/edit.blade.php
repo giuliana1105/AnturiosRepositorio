@@ -51,7 +51,7 @@
                     
                     <div class="col-md-6">
                         <label for="nombre" class="form-label">Nombre del Producto</label>
-                        <input type="text" name="nombre" id="nombre" class="form-control @error('nombre') is-invalid @enderror" required value="{{ old('nombre', $producto->nombre) }}" placeholder="Nombre comercial">
+                        <input type="text" name="nombre" id="nombre" maxlength="255" class="form-control @error('nombre') is-invalid @enderror" required value="{{ old('nombre', $producto->nombre) }}" placeholder="Nombre comercial">
                         @error('nombre') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     

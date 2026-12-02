@@ -14,7 +14,7 @@
 
     @if (session('error'))
         <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="fas fa-exclamation-circle me-2"></i><strong>Error:</strong> {!! session('error') !!}
+            <i class="fas fa-exclamation-circle me-2"></i><strong>Error:</strong> {!! nl2br(e(session('error'))) !!}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
@@ -56,7 +56,7 @@
                             
                             <div class="col-md-6">
                                 <label for="nombre" class="form-label">Nombre del Producto</label>
-                                <input type="text" name="nombre" id="nombre" class="form-control @error('nombre') is-invalid @enderror" required value="{{ old('nombre') }}" placeholder="Nombre comercial">
+                                <input type="text" name="nombre" id="nombre" maxlength="255" class="form-control @error('nombre') is-invalid @enderror" required value="{{ old('nombre') }}" placeholder="Nombre comercial">
                                 @error('nombre') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             
@@ -98,7 +98,58 @@
                             <i class="fas fa-file-excel text-success" style="font-size: 36px;"></i>
                         </div>
                         <h5 class="fw-bold mb-2" style="color: var(--foreground);">Importación Masiva</h5>
-                        <p style="color: var(--muted); max-width: 400px; margin: 0 auto 30px;">Sube un archivo Excel (.xlsx o .xls) con el formato establecido para registrar múltiples productos a la vez.</p>
+                        <p style="color: var(--muted); max-width: 480px; margin: 0 auto 24px;">Sube un archivo Excel (.xlsx o .xls) con el formato establecido para registrar múltiples productos a la vez.</p>
+
+                        <!-- Guía del formato de Excel -->
+                        <div class="text-start mx-auto mb-4 p-3 p-md-4 rounded border" style="max-width: 680px; background: #f8fafc; border-color: #e2e8f0 !important;">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                <span class="fw-semibold" style="color: var(--foreground); font-size: 14px;">
+                                    <i class="fas fa-table text-success me-2"></i>Formato requerido del archivo Excel
+                                </span>
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">
+                                    Fila 1 = Encabezado (se omite)
+                                </span>
+                            </div>
+                            <p class="text-muted mb-3" style="font-size: 13px;">
+                                Puedes subir la plantilla de importación con sus encabezados en la primera fila. El tipo de empaque se asignará automáticamente como <strong>Unidad</strong>.
+                            </p>
+
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered bg-white mb-2 align-middle" style="font-size: 12.5px;">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Encabezado</th>
+                                            <th>Dato del producto</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>codigo_convertido</code> / <code>codigo_inicial</code></td>
+                                            <td>Código (se prefiere el convertido)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>descripcion</code></td>
+                                            <td>Nombre del producto</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>total_unidades</code></td>
+                                            <td>Stock inicial</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>caracteristicas</code></td>
+                                            <td>Descripción adicional (si está vacía, se usa <code>descripcion</code>)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <ul class="text-muted mb-0 ps-3" style="font-size: 12px;">
+                                <li><strong>Código:</strong> Se usa <code>codigo_convertido</code> si tiene valor; si no, <code>codigo_inicial</code> (máximo 10 caracteres).</li>
+                                <li><strong>Stock:</strong> Debe ser un número entero no negativo.</li>
+                                <li>Los precios, la categoría, el proveedor y otras columnas sin campo equivalente no se importan.</li>
+                                <li>También se mantiene la compatibilidad con el formato anterior de cuatro columnas.</li>
+                            </ul>
+                        </div>
                         
                         <form id="excelForm" action="{{ route('productos.import') }}" method="POST" enctype="multipart/form-data">
                             @csrf

@@ -64,12 +64,7 @@ class ProductoController extends Controller
     {
         $validatedData = $request->validate([
             'codigo' => 'required|string|max:10',
-            'nombre' => [
-                'required',
-                'string',
-                'max:50',
-                'regex:/^[\pL\pN\s\-]+$/u'
-            ],
+            'nombre' => 'required|string|max:255',
             'descripcion' => 'required|string',
             'cantidad' => 'required|integer',
             'imagen' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
@@ -121,12 +116,7 @@ class ProductoController extends Controller
     {
         $validatedData = $request->validate([
             'codigo' => 'required|string|max:10',
-            'nombre' => [
-                'required',
-                'string',
-                'max:50',
-                'regex:/^[\pL\pN\s\-]+$/u'
-            ],
+            'nombre' => 'required|string|max:255',
             'descripcion' => 'required|string',
             'cantidad' => 'required|integer|min:1',
             'imagen' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
@@ -162,7 +152,18 @@ class ProductoController extends Controller
         $producto = Producto::findOrFail($id);
         $nombre = $producto->nombre;
         $codigo = $producto->codigo;
-        $producto->delete();
+
+        try {
+            $producto->delete();
+        } catch (QueryException $e) {
+            if ($e->getCode() === '23503' || str_contains($e->getMessage(), 'foreign key')) {
+                return redirect()->route('productos.index')->with(
+                    'error',
+                    "No se puede eliminar el producto '{$nombre}' ({$codigo}) porque ya tiene movimientos, notas o ventas asociadas."
+                );
+            }
+            return $this->handleDatabaseException($e);
+        }
 
         \App\Helpers\AuditoriaHelper::registrar(
             'Productos',
@@ -191,48 +192,175 @@ class ProductoController extends Controller
     public function import(Request $request)
     {
         $request->validate([
-            'excel_file' => 'required|file|mimes:xlsx,xls'
+            'excel_file' => 'required|file|mimes:xlsx,xls',
         ]);
 
         $file = $request->file('excel_file');
-        $rows = Excel::toArray([], $file)[0];
+        $rows = Excel::toArray([], $file)[0] ?? [];
+        if (count($rows) < 2) {
+            return redirect()->back()->with('error', 'El archivo no contiene filas de productos para importar.');
+        }
 
-        $tipoempaquesValidos = ['Paquete', 'Caja', 'Unidad']; // O consulta tu tabla tipoempaque
+        $headers = array_map(function ($value) {
+            return preg_replace('/[^a-z0-9_]/', '', strtolower(trim((string) $value)));
+        }, $rows[0]);
+        $isTemplateFormat = in_array('codigo_inicial', $headers, true)
+            && in_array('descripcion', $headers, true)
+            && in_array('total_unidades', $headers, true);
+        $headerIndexes = $isTemplateFormat ? array_flip($headers) : [];
 
         $errores = [];
+        $importados = 0;
+        $productosPendientes = [];
         foreach ($rows as $index => $row) {
-            if ($index === 0) continue; // Saltar encabezado
-
-            $data = [
-                'codigo' => $row[0] ?? null,
-                'nombre' => $row[1] ?? null,
-                'descripcion' => $row[2] ?? null,
-                'cantidad' => $row[3] ?? null,
-                'tipoempaque' => 'Unidad', // Siempre "Unidad"
-            ];
-
-            $validator = Validator::make($data, [
-                'codigo' => 'required|string|max:10',
-                'nombre' => 'required|string|max:50',
-                'descripcion' => 'required|string',
-                'cantidad' => 'required|integer',
-            ]);
-
-            if ($validator->fails()) {
-                $errores[] = "Fila " . ($index + 1) . ": " . implode(', ', $validator->errors()->all());
+            if ($index === 0) {
                 continue;
             }
 
-            try {
-                Producto::create($data);
-            } catch (\Exception $e) {
-                $errores[] = "Fila " . ($index + 1) . ": " . $e->getMessage();
+            if ($isTemplateFormat) {
+                $getValue = function ($column) use ($row, $headerIndexes) {
+                    return isset($headerIndexes[$column]) ? ($row[$headerIndexes[$column]] ?? null) : null;
+                };
+                $codigoConvertido = trim((string) ($getValue('codigo_convertido') ?? ''));
+                $descripcion = trim((string) ($getValue('descripcion') ?? ''));
+                $caracteristicas = trim((string) ($getValue('caracteristicas') ?? ''));
+                $imagen = trim((string) ($getValue('imagen') ?? ''));
+
+                $data = [
+                    'codigo' => $codigoConvertido !== '' ? $codigoConvertido : trim((string) ($getValue('codigo_inicial') ?? '')),
+                    'nombre' => $descripcion,
+                    'descripcion' => $caracteristicas !== '' ? $caracteristicas : $descripcion,
+                    'cantidad' => $getValue('total_unidades'),
+                    'tipoempaque' => 'Unidad',
+                    'imagen' => $imagen !== '' ? $imagen : null,
+                ];
+            } else {
+                // Mantener compatibilidad con el formato anterior de cuatro columnas.
+                $data = [
+                    'codigo' => $row[0] ?? null,
+                    'nombre' => $row[1] ?? null,
+                    'descripcion' => $row[2] ?? null,
+                    'cantidad' => $row[3] ?? null,
+                    'tipoempaque' => 'Unidad',
+                ];
+            }
+
+            if (collect($data)->except(['tipoempaque'])->every(function ($value) {
+                return $value === null || trim((string) $value) === '';
+            })) {
+                continue;
+            }
+
+            if (is_numeric($data['cantidad'] ?? null) && (float) $data['cantidad'] >= 0 && floor((float) $data['cantidad']) === (float) $data['cantidad']) {
+                $data['cantidad'] = (int) $data['cantidad'];
+            }
+
+            $validator = Validator::make($data, [
+                'codigo' => ['required', 'string', 'max:10', 'regex:/^[A-Za-z0-9._-]+$/'],
+                'nombre' => 'required|string|max:255',
+                'descripcion' => 'required|string',
+                'cantidad' => 'required|integer|min:0',
+            ], [
+                'codigo.required' => 'el código es obligatorio.',
+                'codigo.max' => 'el código es muy largo (máximo :max caracteres).',
+                'codigo.regex' => 'el código solo puede contener letras, números, puntos, guiones o guiones bajos.',
+                'nombre.required' => 'el nombre / descripción es obligatorio.',
+                'nombre.max' => 'el nombre es muy largo (máximo :max caracteres).',
+                'descripcion.required' => 'la descripción es obligatoria.',
+                'cantidad.required' => 'la cantidad es obligatoria.',
+                'cantidad.integer' => 'la cantidad debe ser un número entero.',
+                'cantidad.min' => 'la cantidad no puede ser negativa.',
+            ]);
+
+            if ($validator->fails()) {
+                $errores[$index + 1] = "Fila " . ($index + 1) . " (código '{$data['codigo']}'): " . implode(' ', $validator->errors()->all());
+                continue;
+            }
+
+            $productosPendientes[] = ['fila' => $index + 1, 'data' => $data];
+            if (count($productosPendientes) === 250) {
+                [$cantidadImportada, $erroresLote] = $this->guardarLoteImportacion($productosPendientes);
+                $importados += $cantidadImportada;
+                $errores += $erroresLote;
+                $productosPendientes = [];
             }
         }
 
-        if ($errores) {
-            return redirect()->back()->with('error', implode('<br>', $errores));
+        if ($productosPendientes) {
+            [$cantidadImportada, $erroresLote] = $this->guardarLoteImportacion($productosPendientes);
+            $importados += $cantidadImportada;
+            $errores += $erroresLote;
         }
-        return redirect()->route('productos.index')->with('success', 'Productos importados correctamente.');
+
+        if ($errores) {
+            ksort($errores);
+            $mensaje = "Se importaron {$importados} productos. Incidencias:\n" . implode("\n", $errores);
+            return redirect()->back()->with('error', $mensaje);
+        }
+        if ($importados === 0) {
+            return redirect()->back()->with('error', 'No se encontraron filas válidas de productos para importar.');
+        }
+        return redirect()->route('productos.index')->with('success', "{$importados} productos importados correctamente.");
+    }
+
+    private function guardarLoteImportacion(array $productos): array
+    {
+        $datos = [];
+        foreach ($productos as $producto) {
+            $datos['codigo:' . $producto['data']['codigo']] = $producto['data'];
+        }
+
+        $columnas = array_keys($productos[0]['data']);
+        $columnasActualizables = array_values(array_diff($columnas, ['codigo']));
+
+        try {
+            Producto::query()->upsert(array_values($datos), ['codigo'], $columnasActualizables);
+
+            return [count($productos), []];
+        } catch (QueryException $e) {
+            $errores = [];
+            $importados = 0;
+
+            foreach ($productos as $producto) {
+                $data = $producto['data'];
+
+                try {
+                    Producto::updateOrCreate(['codigo' => $data['codigo']], $data);
+                    $importados++;
+                } catch (QueryException $rowException) {
+                    \Illuminate\Support\Facades\Log::warning('No se pudo importar un producto desde Excel.', [
+                        'fila' => $producto['fila'],
+                        'codigo' => $data['codigo'],
+                        'exception' => $rowException->getMessage(),
+                    ]);
+
+                    $errores[$producto['fila']] = "Fila {$producto['fila']} (código '{$data['codigo']}'): "
+                        . $this->motivoErrorImportacion($rowException, $data['codigo']);
+                }
+            }
+
+            return [$importados, $errores];
+        }
+    }
+
+    private function motivoErrorImportacion(QueryException $e, string $codigo): string
+    {
+        $mensaje = $e->getMessage();
+        $sqlState = $e->getCode();
+
+        if ($sqlState === '23505' || str_contains($mensaje, 'duplicate key') || str_contains($mensaje, 'unique')) {
+            return "el código '{$codigo}' ya está registrado.";
+        }
+        if ($sqlState === '22001' || str_contains($mensaje, 'value too long')) {
+            return 'el texto de alguna columna excede el largo máximo permitido en la base de datos (ejecuta la migración pendiente si aún no ampliaste los campos).';
+        }
+        if ($sqlState === '23502' || str_contains($mensaje, 'null value')) {
+            return 'falta un dato obligatorio en la fila.';
+        }
+        if (preg_match("/ERROR:\s(.*?)(?:\sCONTEXT:|\s\(SQL:|$)/s", $mensaje, $matches)) {
+            return trim($matches[1]);
+        }
+
+        return "error al guardar en base de datos ({$sqlState}).";
     }
 }

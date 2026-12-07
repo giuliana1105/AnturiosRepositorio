@@ -53,7 +53,7 @@
                 <div class="d-flex align-items-center">
                     <div class="rounded-circle d-flex align-items-center justify-content-center me-3 shadow-xs" 
                          style="width: 52px; height: 52px; background: rgba(0, 151, 167, 0.15); color: var(--primary); font-weight: 700; font-size: 18px;">
-                        {{ strtoupper(substr($cliente->nombres, 0, 1) . substr($cliente->apellidos, 0, 1)) }}
+                        {{ strtoupper(substr($cliente->nombres, 0, 1) . substr($cliente->apellidos ?? '', 0, 1)) }}
                     </div>
                     <div>
                         <h5 class="mb-1 fw-bold text-dark">{{ $cliente->nombre_completo }}</h5>
@@ -71,7 +71,7 @@
                         </span>
                     @else
                         <span class="badge rounded-pill px-3 py-1.5 fw-semibold" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-size: 12px;">
-                            <i class="fas fa-user me-1"></i> Persona Natural
+                            <i class="fas fa-user me-1"></i> Persona {{ $cliente->tipo ?? 'Natural' }}
                         </span>
                     @endif
                 </div>
@@ -82,6 +82,13 @@
                 @method('PUT')
 
                 <div class="row g-4">
+                    <div class="col-md-6">
+                        <label for="tipo" class="form-label fw-bold text-dark" style="font-size: 13.5px;">Tipo <span class="text-danger">*</span></label>
+                        <select name="tipo" id="tipo" class="form-select bg-light border-0 rounded-pill py-2" required>
+                            <option value="Natural" {{ old('tipo', $cliente->tipo ?? ($cliente->nombre_empresa ? 'Jurídica' : 'Natural')) === 'Natural' ? 'selected' : '' }}>Natural</option>
+                            <option value="Jurídica" {{ old('tipo', $cliente->tipo ?? ($cliente->nombre_empresa ? 'Jurídica' : 'Natural')) === 'Jurídica' ? 'selected' : '' }}>Jurídica</option>
+                        </select>
+                    </div>
                     <div class="col-md-6">
                         <label for="nombres" class="form-label fw-bold text-dark" style="font-size: 13.5px;">
                             Nombres <span class="text-danger">*</span>

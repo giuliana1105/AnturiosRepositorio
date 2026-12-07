@@ -90,7 +90,9 @@ public function stockPdf($id)
     {
         // Ya no es necesario validar el idbodega porque es autoincremental
         $request->validate([
-            'nombrebodega' => 'required|max:10',  // Solo validamos el nombre
+            'nombrebodega' => 'required|max:50',
+        ], [
+            'nombrebodega.max' => 'El nombre de la bodega no puede superar los 50 caracteres.',
         ]);
 
         $bodega = Bodega::create($request->all());  // Aquí idbodega será asignado automáticamente
@@ -176,7 +178,9 @@ public function stockPdf($id)
     public function update(Request $request, string $idbodega)
     {
         $request->validate([
-            'nombrebodega' => 'required|max:10',  // Solo validamos el nombre
+            'nombrebodega' => 'required|max:50',
+        ], [
+            'nombrebodega.max' => 'El nombre de la bodega no puede superar los 50 caracteres.',
         ]);
 
         // No es necesario enviar 'idbodega' porque será un campo autoincremental

@@ -283,6 +283,7 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="d-flex align-items-center justify-content-between p-3 border-top" id="paginador-stock"></div>
             </div>
 
             <!-- SECCIÓN 2: PRODUCTOS ENVIADOS / RECEPCIONES -->
@@ -330,6 +331,7 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="d-flex align-items-center justify-content-between p-3 border-top" id="paginador-enviados"></div>
             </div>
 
             <!-- SECCIÓN 3: PRODUCTOS DEVUELTOS -->
@@ -377,6 +379,7 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="d-flex align-items-center justify-content-between p-3 border-top" id="paginador-devueltos"></div>
             </div>
         </div>
     </div>
@@ -647,6 +650,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const searchInput = document.getElementById('filtro-global-bodega');
     const resultsCountLabel = document.getElementById('results-count-label');
+    const pageSize = 10;
+    const pagination = {
+        stock: { tableId: 'tabla-stock', containerId: 'paginador-stock', page: 1 },
+        enviados: { tableId: 'tabla-enviados', containerId: 'paginador-enviados', page: 1 },
+        devueltos: { tableId: 'tabla-devueltos', containerId: 'paginador-devueltos', page: 1 }
+    };
 
     let currentSection = 'stock';
 
@@ -667,6 +676,7 @@ document.addEventListener('DOMContentLoaded', function() {
             currentSection = 'devueltos';
         }
 
+        pagination[sectionId].page = 1;
         applyFilter();
     }
 
@@ -677,42 +687,117 @@ document.addEventListener('DOMContentLoaded', function() {
     // Filtro global reactivo
     function applyFilter() {
         const query = searchInput.value.trim().toLowerCase();
-        let targetTable;
-
-        if (currentSection === 'stock') {
-            targetTable = document.getElementById('tabla-stock');
-        } else if (currentSection === 'enviados') {
-            targetTable = document.getElementById('tabla-enviados');
-        } else {
-            targetTable = document.getElementById('tabla-devueltos');
-        }
-
+        const currentPagination = pagination[currentSection];
+        const targetTable = document.getElementById(currentPagination.tableId);
         if (!targetTable) return;
 
-        const rows = targetTable.querySelectorAll('tbody tr.inventory-row');
-        let visibleCount = 0;
+        const rows = Array.from(targetTable.querySelectorAll('tbody tr.inventory-row'));
+        const matchingRows = rows.filter(row => row.textContent.toLowerCase().includes(query));
+        const pageCount = Math.max(1, Math.ceil(matchingRows.length / pageSize));
+        currentPagination.page = Math.min(currentPagination.page, pageCount);
 
+        const firstVisible = (currentPagination.page - 1) * pageSize;
+        const pageRows = matchingRows.slice(firstVisible, firstVisible + pageSize);
         rows.forEach(row => {
-            const text = row.textContent.toLowerCase();
-            const matches = text.includes(query);
-            row.style.display = matches ? '' : 'none';
-            if (matches) visibleCount++;
+            row.style.display = pageRows.includes(row) ? '' : 'none';
         });
 
-        if (query) {
-            resultsCountLabel.textContent = `Mostrando ${visibleCount} de ${rows.length} registros para "${query}"`;
+        const itemLabel = currentSection === 'stock'
+            ? 'variedades'
+            : (currentSection === 'enviados' ? 'recepciones' : 'devoluciones');
+
+        if (matchingRows.length === 0) {
+            resultsCountLabel.textContent = query
+                ? `No hay registros para "${query}"`
+                : 'No hay registros para mostrar';
         } else {
-            if (currentSection === 'stock') {
-                resultsCountLabel.textContent = `Mostrando las ${rows.length} variedades disponibles en stock`;
-            } else if (currentSection === 'enviados') {
-                resultsCountLabel.textContent = `Mostrando ${rows.length} registros de recepciones`;
-            } else {
-                resultsCountLabel.textContent = `Mostrando ${rows.length} registros de devoluciones`;
-            }
+            const lastVisible = firstVisible + pageRows.length;
+            resultsCountLabel.textContent = `Mostrando ${firstVisible + 1}-${lastVisible} de ${matchingRows.length} ${itemLabel}`;
         }
+
+        renderPagination(currentPagination, matchingRows.length, firstVisible, pageRows.length);
     }
 
-    searchInput.addEventListener('input', applyFilter);
+    function renderPagination(currentPagination, totalRows, firstVisible, visibleRows) {
+        const container = document.getElementById(currentPagination.containerId);
+        container.innerHTML = '';
+
+        if (totalRows <= pageSize) return;
+
+        const pageCount = Math.ceil(totalRows / pageSize);
+        const summary = document.createElement('span');
+        summary.className = 'text-muted small';
+        summary.textContent = `Mostrando ${firstVisible + 1}-${firstVisible + visibleRows} de ${totalRows}`;
+
+        const controls = document.createElement('div');
+        controls.className = 'd-flex align-items-center gap-2';
+
+        const nav = document.createElement('nav');
+        nav.setAttribute('aria-label', 'Paginación');
+        const pageList = document.createElement('ul');
+        pageList.className = 'pagination anturios-pagination mb-0';
+
+        const addPageButton = (label, page, options) => {
+            const item = document.createElement('li');
+            item.className = `page-item${options.active ? ' active' : ''}${options.disabled ? ' disabled' : ''}`;
+            if (options.active) item.setAttribute('aria-current', 'page');
+            if (options.disabled) item.setAttribute('aria-disabled', 'true');
+
+            const button = document.createElement(options.ellipsis || options.disabled || options.active ? 'span' : 'button');
+            button.className = 'page-link';
+            button.textContent = label;
+            if (button.tagName === 'BUTTON') {
+                button.type = 'button';
+                button.setAttribute('aria-label', `Ir a la página ${page}`);
+                button.addEventListener('click', () => {
+                    currentPagination.page = page;
+                    applyFilter();
+                });
+            }
+            item.appendChild(button);
+            pageList.appendChild(item);
+        };
+
+        addPageButton('‹', currentPagination.page - 1, { disabled: currentPagination.page === 1 });
+
+        let visiblePages;
+        if (currentPagination.page <= 3) {
+            visiblePages = [
+                ...Array.from({ length: Math.min(6, pageCount) }, (_, index) => index + 1),
+                pageCount - 1,
+                pageCount
+            ];
+        } else if (currentPagination.page >= pageCount - 2) {
+            visiblePages = [
+                1,
+                2,
+                ...Array.from({ length: Math.min(6, pageCount) }, (_, index) => pageCount - Math.min(6, pageCount) + index + 1)
+            ];
+        } else {
+            visiblePages = [1, 2, currentPagination.page - 1, currentPagination.page, currentPagination.page + 1, pageCount - 1, pageCount];
+        }
+
+        const uniquePages = [...new Set(visiblePages)].sort((a, b) => a - b);
+        let previousPage = 0;
+        uniquePages.forEach(page => {
+            if (page - previousPage > 1) addPageButton('…', null, { ellipsis: true, disabled: true });
+            addPageButton(String(page), page, { active: currentPagination.page === page });
+            previousPage = page;
+        });
+
+        addPageButton('›', currentPagination.page + 1, { disabled: currentPagination.page === pageCount });
+
+        nav.appendChild(pageList);
+        controls.appendChild(nav);
+        container.append(summary, controls);
+    }
+
+    searchInput.addEventListener('input', () => {
+        pagination[currentSection].page = 1;
+        applyFilter();
+    });
+
+    applyFilter();
 
     // Atajo de teclado: presionar '/' enfoca el buscador inmediatamente
     document.addEventListener('keydown', function(e) {

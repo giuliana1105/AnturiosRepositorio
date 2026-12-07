@@ -411,7 +411,7 @@
             <!-- Paginación -->
             @if(method_exists($ventas, 'hasPages') && $ventas->hasPages())
                 <div class="p-3 border-top d-flex justify-content-center" style="border-color: #e2e8f0 !important;">
-                    {{ $ventas->links('pagination::bootstrap-4') }}
+                    {{ $ventas->onEachSide(1)->links() }}
                 </div>
             @endif
         </div>

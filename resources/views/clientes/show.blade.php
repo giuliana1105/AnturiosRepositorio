@@ -45,7 +45,7 @@
                 <div class="card-body p-4 text-center" style="background: linear-gradient(180deg, rgba(0,151,167,0.06) 0%, rgba(255,255,255,1) 100%);">
                     <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow-sm" 
                          style="width: 76px; height: 76px; background: rgba(0, 151, 167, 0.15); color: var(--primary); font-size: 26px; font-weight: 700;">
-                        {{ strtoupper(substr($cliente->nombres, 0, 1) . substr($cliente->apellidos, 0, 1)) }}
+                        {{ strtoupper(substr($cliente->nombres, 0, 1) . substr($cliente->apellidos ?? '', 0, 1)) }}
                     </div>
                     <h5 class="fw-bold text-dark mb-1">{{ $cliente->nombre_completo }}</h5>
                     <div class="mb-3">
@@ -55,7 +55,7 @@
                             </span>
                         @else
                             <span class="badge rounded-pill px-3 py-1.5 fw-semibold" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-size: 12px;">
-                                <i class="fas fa-user me-1"></i> Persona Natural
+                                <i class="fas fa-user me-1"></i> Persona {{ $cliente->tipo ?? 'Natural' }}
                             </span>
                         @endif
                     </div>
@@ -79,6 +79,10 @@
 
                     {{-- Lista de atributos --}}
                     <div class="text-start border-top pt-3">
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="text-muted" style="font-size: 13px;">Tipo</span>
+                            <span class="fw-semibold text-dark" style="font-size: 13px;">{{ $cliente->tipo ?? ($cliente->nombre_empresa ? 'Jurídica' : 'Natural') }}</span>
+                        </div>
                         <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
                             <span class="text-muted" style="font-size: 13px;"><i class="fas fa-id-card text-muted me-2"></i>Cédula / RUC</span>
                             <span class="fw-semibold font-monospace text-dark" style="font-size: 13px;">{{ $cliente->cedula }}</span>

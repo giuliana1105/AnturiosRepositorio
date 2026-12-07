@@ -269,7 +269,7 @@
 
     @if(method_exists($bodegas, 'links') && $bodegas->hasPages())
         <div class="d-flex justify-content-center mt-4">
-            {{ $bodegas->onEachSide(1)->links('pagination::bootstrap-4') }}
+            {{ $bodegas->onEachSide(1)->links() }}
         </div>
     @endif
 </div>

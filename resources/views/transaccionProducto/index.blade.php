@@ -256,7 +256,7 @@
 
             @if(method_exists($transacciones, 'links') && $transacciones->hasPages())
                 <div class="px-4 py-3 border-top d-flex justify-content-center bg-white" style="border-color: #e2e8f0 !important;">
-                    {{ $transacciones->appends(['estado' => request('estado'), 'search' => request('search')])->onEachSide(1)->links('pagination::bootstrap-4') }}
+                    {{ $transacciones->appends(['estado' => request('estado'), 'search' => request('search')])->onEachSide(1)->links() }}
                 </div>
             @endif
         </div>

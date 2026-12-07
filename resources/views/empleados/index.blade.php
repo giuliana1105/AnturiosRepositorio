@@ -325,7 +325,7 @@
             
             @if(method_exists($empleados, 'links') && $empleados->hasPages())
                 <div class="px-4 py-3 border-top d-flex justify-content-center bg-white" style="border-color: #e2e8f0 !important;">
-                    {{ $empleados->onEachSide(1)->links('pagination::bootstrap-4') }}
+                    {{ $empleados->onEachSide(1)->links() }}
                 </div>
             @endif
         </div>
@@ -399,7 +399,7 @@ document.addEventListener('DOMContentLoaded', function () {
             Swal.fire({
                 title: '¿Eliminar empleado?',
                 text: "Esta acción no se puede deshacer. Se desactivará o eliminará la ficha del empleado y su cuenta asociada.",
-                icon: 'error',
+                icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#dc2626',
                 cancelButtonColor: '#6c757d',

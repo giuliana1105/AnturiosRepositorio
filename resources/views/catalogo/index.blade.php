@@ -539,14 +539,20 @@
         }
 
         .pagination li.active span {
-            background: var(--primary);
-            border-color: var(--primary);
+            background: #E91E8C;
+            border-color: #E91E8C;
             color: var(--white);
         }
 
         .pagination li a:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+            border-color: #E91E8C;
+            color: #E91E8C;
+        }
+
+        .pagination li.disabled span {
+            background: var(--off-white);
+            color: var(--text-secondary);
+            cursor: not-allowed;
         }
 
         /* ===== FOOTER ===== */
@@ -907,7 +913,7 @@
             <!-- Paginación -->
             @if($productos->hasPages())
                 <div class="pagination-wrapper">
-                    {{ $productos->links('pagination::simple-default') ?? '' }}
+                    {{ $productos->onEachSide(1)->links() }}
                 </div>
             @endif
         @else

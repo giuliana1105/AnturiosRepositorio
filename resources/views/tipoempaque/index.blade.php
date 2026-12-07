@@ -116,13 +116,17 @@
 
             @if(method_exists($tipoEmpaques, 'hasPages') && $tipoEmpaques->hasPages())
                 <div class="p-3 border-top d-flex justify-content-center">
-                    {{ $tipoEmpaques->links('pagination::bootstrap-4') }}
+                    {{ $tipoEmpaques->onEachSide(1)->links() }}
                 </div>
             @endif
         </div>
     </div>
 </div>
 
+@endsection
+
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const deleteButtons = document.querySelectorAll('.btn-delete-empaque');
@@ -130,25 +134,25 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
             const form = this.closest('form');
-            const nombre = this.getAttribute('data-nombre');
-
-            if (typeof Swal !== 'undefined') {
-                Swal.fire({
-                    title: '¿Eliminar tipo de empaque?',
-                    text: `¿Estás seguro de eliminar "${nombre}"?`,
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#ef4444',
-                    cancelButtonColor: '#64748b',
-                    confirmButtonText: 'Sí, eliminar',
-                    cancelButtonText: 'Cancelar',
-                    customClass: { popup: 'rounded-4 shadow-lg' }
-                }).then((result) => {
-                    if (result.isConfirmed) form.submit();
-                });
-            } else {
-                if (confirm(`¿Estás seguro de eliminar "${nombre}"?`)) form.submit();
-            }
+            Swal.fire({
+                title: '¿Eliminar este tipo de empaque?',
+                text: `Se eliminará "${this.getAttribute('data-nombre')}". Esta acción no se puede deshacer.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: '<i class="fas fa-trash me-1"></i> Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                customClass: {
+                    confirmButton: 'rounded-pill px-3',
+                    cancelButton: 'rounded-pill px-3'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin" style="font-size: 12px;"></i>';
+                    form.submit();
+                }
+            });
         });
     });
 });

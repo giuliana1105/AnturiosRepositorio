@@ -79,7 +79,12 @@ class HomeController extends Controller
 
     public function master()
     {
-        if (!auth()->user()->can('ver dashboard general')) {
+        $user = auth()->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        if (!$user->can('ver dashboard general')) {
             abort(403, 'No tienes permiso para ver el dashboard general.');
         }
 
@@ -93,7 +98,12 @@ class HomeController extends Controller
 
     public function bodega($id)
     {
-        if (!auth()->user()->can('ver dashboard general')) {
+        $user = auth()->user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        if (!$user->can('ver dashboard general')) {
             abort(403, 'No tienes permiso para ver bodegas de otros usuarios.');
         }
 

@@ -44,10 +44,10 @@
                     <a href="{{ route('ventas.show', $venta->id) }}" class="btn btn-info btn-sm">Ver</a>
                     @if(in_array($cargo, ['Administrador', 'Gerente']))
                         <a href="{{ route('ventas.edit', $venta->id) }}" class="btn btn-warning btn-sm">Editar</a>
-                        <form action="{{ route('ventas.destroy', $venta->id) }}" method="POST" style="display:inline;">
+                        <form action="{{ route('venta.destroy', $venta->id) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro de eliminar?')">Eliminar</button>
+                            <button type="button" class="btn btn-danger btn-sm btn-delete-venta">Eliminar</button>
                         </form>
                     @endif
                 </td>
@@ -55,4 +55,37 @@
         @endforeach
     </tbody>
 </table>
+@endsection
+
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.btn-delete-venta').forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+            const form = this.closest('form');
+            Swal.fire({
+                title: '¿Eliminar este registro de venta?',
+                text: 'Esta acción anulará la venta y afectará el balance financiero.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: '<i class="fas fa-trash me-1"></i> Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                customClass: {
+                    confirmButton: 'rounded-pill px-3',
+                    cancelButton: 'rounded-pill px-3'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                    form.submit();
+                }
+            });
+        });
+    });
+});
+</script>
 @endsection

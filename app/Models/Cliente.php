@@ -16,6 +16,7 @@ class Cliente extends Model
         'correo',
         'celular',
         'nombre_empresa',
+        'tipo',
     ];
 
     /**

@@ -58,6 +58,14 @@
                 @csrf
                 <div class="row g-4">
                     <div class="col-md-6">
+                        <label for="tipo" class="form-label fw-bold text-dark" style="font-size: 13.5px;">Tipo <span class="text-danger">*</span></label>
+                        <select name="tipo" id="tipo" class="form-select bg-light border-0 rounded-pill py-2" required>
+                            <option value="">Selecciona el tipo</option>
+                            <option value="Natural" {{ old('tipo') === 'Natural' ? 'selected' : '' }}>Natural</option>
+                            <option value="Jurídica" {{ old('tipo') === 'Jurídica' ? 'selected' : '' }}>Jurídica</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
                         <label for="nombres" class="form-label fw-bold text-dark" style="font-size: 13.5px;">
                             Nombres <span class="text-danger">*</span>
                         </label>
@@ -170,6 +178,20 @@
                         <i class="fas fa-save me-1"></i> Guardar Cliente
                     </button>
                 </div>
+            </form>
+        </div>
+    </div>
+    <div class="card border-0 shadow-sm rounded-4 mb-4" style="max-width: 960px; margin: 0 auto;">
+        <div class="card-body p-4 p-md-5">
+            <h5 class="fw-bold text-dark"><i class="fas fa-file-excel text-success me-2"></i>Importar clientes desde Excel</h5>
+            <p class="text-muted mb-3">Acepta .xls o .xlsx. Busca los encabezados Tipo, RUC, Cédula, Razón Social, Nombre Comercial, Teléfonos, Dirección y Email; ignora las demás columnas. Las identificaciones repetidas o inválidas se omiten.</p>
+            <form action="{{ route('clientes.import') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="d-flex flex-column flex-md-row gap-2">
+                    <input type="file" name="excel_file" class="form-control" accept=".xls,.xlsx" required aria-label="Archivo Excel de clientes">
+                    <button type="submit" class="btn btn-success rounded-pill px-4 text-nowrap"><i class="fas fa-upload me-1"></i>Importar Excel</button>
+                </div>
+                <small class="text-muted">Máximo 5 MB y 5.000 filas. Solo se importan las filas marcadas como cliente cuando existe esa columna.</small>
             </form>
         </div>
     </div>

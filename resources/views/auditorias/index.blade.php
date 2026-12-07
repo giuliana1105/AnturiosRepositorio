@@ -260,7 +260,7 @@
             
             @if($auditorias->hasPages())
                 <div class="px-4 py-3 border-top d-flex justify-content-center bg-white" style="border-color: #e2e8f0 !important;">
-                    {{ $auditorias->links('pagination::bootstrap-4') }}
+                    {{ $auditorias->onEachSide(1)->links() }}
                 </div>
             @endif
         </div>

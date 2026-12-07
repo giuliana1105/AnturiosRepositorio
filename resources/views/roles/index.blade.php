@@ -306,7 +306,7 @@
     <!-- Paginación -->
     @if($roles->hasPages())
     <div class="d-flex justify-content-center mt-4">
-        {{ $roles->onEachSide(1)->links('pagination::bootstrap-4') }}
+        {{ $roles->onEachSide(1)->links() }}
     </div>
     @endif
 </div>
@@ -356,13 +356,32 @@
 @endsection
 
 @section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.delete-role-btn').forEach(button => {
-        button.addEventListener('click', function() {
-            if(confirm('¿Está seguro de que desea eliminar este rol? Los usuarios asignados perderán sus permisos.')) {
-                this.closest('form').submit();
-            }
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const form = this.closest('form');
+            Swal.fire({
+                title: '¿Eliminar este rol?',
+                text: 'Los usuarios asignados perderán los permisos de este rol.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: '<i class="fas fa-trash me-1"></i> Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                customClass: {
+                    confirmButton: 'rounded-pill px-3',
+                    cancelButton: 'rounded-pill px-3'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                    form.submit();
+                }
+            });
         });
     });
 });

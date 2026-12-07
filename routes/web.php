@@ -75,6 +75,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('empleados/import', [EmpleadoController::class, 'import'])->name('empleados.import'); // <-- OPCIONAL, para mantener consistencia
 
     Route::get('clientes/buscar', [ClienteController::class, 'buscar'])->name('clientes.buscar');
+    Route::post('clientes/import', [ClienteController::class, 'import'])->name('clientes.import');
     Route::resource('clientes', ClienteController::class);
 
     Route::resource('bodegas', BodegaController::class);

@@ -300,7 +300,7 @@
 
             @if(method_exists($productos, 'links') && $productos->hasPages())
                 <div class="px-4 py-3 border-top d-flex justify-content-center bg-white" style="border-color: #e2e8f0 !important;">
-                    {{ $productos->onEachSide(1)->links('pagination::bootstrap-4') }}
+                    {{ $productos->onEachSide(1)->links() }}
                 </div>
             @endif
         </div>

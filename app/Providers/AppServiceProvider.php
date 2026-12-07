@@ -25,7 +25,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Paginator::useBootstrapFour();
+        Paginator::defaultView('vendor.pagination.anturios');
+        Paginator::defaultSimpleView('vendor.pagination.anturios-simple');
 
         // El Administrador tiene acceso total a todas las funcionalidades del sistema
         Gate::before(function ($user, $ability) {

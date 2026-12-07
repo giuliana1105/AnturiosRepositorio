@@ -317,7 +317,7 @@
 
             @if(method_exists($tipoNotas, 'links') && $tipoNotas->hasPages())
                 <div class="px-4 py-3 border-top d-flex justify-content-center bg-white" style="border-color: #e2e8f0 !important;">
-                    {{ $tipoNotas->onEachSide(1)->links('pagination::bootstrap-4') }}
+                    {{ $tipoNotas->onEachSide(1)->links() }}
                 </div>
             @endif
         </div>

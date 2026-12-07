@@ -53,6 +53,17 @@
         </div>
     @endif
 
+    @if(session('import_errors'))
+        <div class="alert alert-warning rounded-3 shadow-sm mb-4" role="alert">
+            <strong>Filas omitidas:</strong>
+            <ul class="mb-0 mt-2">
+                @foreach(session('import_errors') as $importError)
+                    <li>{{ $importError }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <!-- Tarjetas Resumen Ejecutivo (Estilo Impeccable) -->
     <div class="row g-3 mb-4">
         <!-- KPI 1: Total Clientes -->
@@ -185,6 +196,7 @@
                         <tr>
                             <th class="ps-4 py-3" style="width: 280px;">Cliente</th>
                             <th class="py-3" style="width: 140px;">Identificación</th>
+                            <th class="py-3">Tipo</th>
                             <th class="py-3" style="width: 220px;">Empresa / Razón Social</th>
                             <th class="py-3">Contacto</th>
                             <th class="py-3">Dirección</th>
@@ -199,7 +211,7 @@
                                     <div class="d-flex align-items-center">
                                         <div class="rounded-3 d-flex align-items-center justify-content-center me-3 flex-shrink-0" 
                                              style="width: 38px; height: 38px; background: rgba(0, 151, 167, 0.1); color: var(--primary); font-weight: 700; font-size: 13px;">
-                                            {{ strtoupper(substr($cliente->nombres, 0, 1) . substr($cliente->apellidos, 0, 1)) }}
+                                            {{ strtoupper(substr($cliente->nombres, 0, 1) . substr($cliente->apellidos ?? '', 0, 1)) }}
                                         </div>
                                         <div>
                                             <a href="{{ route('clientes.show', $cliente->id) }}" class="fw-bold text-dark text-decoration-none hover-primary" style="font-size: 13.5px;">
@@ -216,13 +228,14 @@
                                         {{ $cliente->cedula }}
                                     </span>
                                 </td>
+                                <td class="py-3">{{ $cliente->tipo ?? ($cliente->nombre_empresa ? 'Jurídica' : 'Natural') }}</td>
                                 <td class="py-3">
                                     @if($cliente->nombre_empresa)
                                         <span class="badge rounded-pill bg-info-subtle text-info border border-info-subtle px-2.5 py-1" style="font-size: 12px;">
                                             <i class="fas fa-building me-1"></i>{{ $cliente->nombre_empresa }}
                                         </span>
                                     @else
-                                        <span class="text-muted" style="font-size: 12.5px;">— Persona Natural</span>
+                                        <span class="text-muted" style="font-size: 12.5px;">—</span>
                                     @endif
                                 </td>
                                 <td class="py-3">
@@ -273,7 +286,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center py-5">
+                                <td colspan="8" class="text-center py-5">
                                     <div class="py-4">
                                         <div class="rounded-circle d-inline-flex align-items-center justify-content-center bg-light text-muted mb-3" style="width: 56px; height: 56px; font-size: 22px;">
                                             <i class="fas fa-user-slash"></i>
@@ -294,7 +307,7 @@
             <!-- Paginación -->
             @if($clientes->hasPages())
                 <div class="p-3 border-top d-flex justify-content-center" style="border-color: #e2e8f0 !important;">
-                    {{ $clientes->appends(['search' => request('search'), 'tipo' => request('tipo')])->links('pagination::bootstrap-4') }}
+                    {{ $clientes->appends(['search' => request('search'), 'tipo' => request('tipo')])->onEachSide(1)->links() }}
                 </div>
             @endif
         </div>
@@ -310,7 +323,10 @@
 }
 </style>
 
-{{-- SweetAlert2 para confirmación de eliminación --}}
+@endsection
+
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const deleteButtons = document.querySelectorAll('.btn-delete-cliente');
@@ -318,31 +334,25 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
             const form = this.closest('form');
-            const clienteNombre = this.getAttribute('data-nombre');
-
-            if (typeof Swal !== 'undefined') {
-                Swal.fire({
-                    title: '¿Eliminar cliente?',
-                    text: `¿Estás seguro de eliminar a "${clienteNombre}"? Esta acción no se puede deshacer.`,
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#ef4444',
-                    cancelButtonColor: '#64748b',
-                    confirmButtonText: 'Sí, eliminar',
-                    cancelButtonText: 'Cancelar',
-                    customClass: {
-                        popup: 'rounded-4 shadow-lg'
-                    }
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        form.submit();
-                    }
-                });
-            } else {
-                if (confirm(`¿Estás seguro de eliminar al cliente "${clienteNombre}"?`)) {
+            Swal.fire({
+                title: '¿Eliminar este cliente?',
+                text: `Se eliminará a "${this.getAttribute('data-nombre')}". Si tiene ventas asociadas, no se podrá eliminar.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: '<i class="fas fa-trash me-1"></i> Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                customClass: {
+                    confirmButton: 'rounded-pill px-3',
+                    cancelButton: 'rounded-pill px-3'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin" style="font-size: 12px;"></i>';
                     form.submit();
                 }
-            }
+            });
         });
     });
 });

@@ -320,7 +320,7 @@
 
             @if(method_exists($users, 'links') && $users->hasPages())
                 <div class="px-4 py-3 border-top d-flex justify-content-center bg-white" style="border-color: #e2e8f0 !important;">
-                    {{ $users->onEachSide(1)->links('pagination::bootstrap-4') }}
+                    {{ $users->onEachSide(1)->links() }}
                 </div>
             @endif
         </div>

@@ -909,7 +909,7 @@
             box-shadow: 0 2px 8px var(--accent-ring);
         }
 
-        .pagination .page-link:hover:not(.active) {
+        .pagination .page-item:not(.active) .page-link:hover {
             background-color: var(--bg-base);
             border-color: var(--muted);
             color: var(--foreground);

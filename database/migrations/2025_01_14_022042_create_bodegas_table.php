@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('bodegas', function (Blueprint $table) {
             $table->id('idbodega'); // Usamos el método `id()` para un campo autoincremental
-            $table->char('nombrebodega', 10); 
+            $table->string('nombrebodega', 50);
             
             $table->timestamps(); 
         });

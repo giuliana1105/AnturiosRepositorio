@@ -221,14 +221,14 @@
                                 </td>
                                 <td class="py-3 text-nowrap">
                                     <div class="text-dark fw-medium" style="font-size: 13.5px;">
-                                        {{ optional($nota->responsableEmpleado)->nombreemp ?? 'N/A' }} {{ optional($nota->responsableEmpleado)->apellidoemp ?? '' }}
+                                        {{ $nota->nombre_solicitante }}
                                     </div>
                                 </td>
                                 <td class="py-3" style="max-width: 320px;">
                                     @if($nota->detalles && $nota->detalles->count() > 0)
                                         <div class="d-flex flex-wrap gap-1">
                                             @foreach ($nota->detalles as $detalle)
-                                                <span class="badge bg-white text-dark border fw-medium px-2 py-1 shadow-xs font-mono text-nowrap" style="font-size: 11.5px; border-color: #e2e8f0 !important;">
+                                                <span class="badge bg-white text-dark border fw-medium px-2 py-1 shadow-xs font-mono nota-producto" style="font-size: 11.5px; border-color: #e2e8f0 !important;">
                                                     <span class="fw-bold text-primary me-1">{{ $detalle->cantidad ?? 0 }}x</span>
                                                     <span class="fw-normal">{{ $detalle->producto->nombre ?? $detalle->codigoproducto }}</span>
                                                     <small class="text-muted ms-1">({{ $detalle->producto->tipoempaque ?? 'Unidad' }})</small>
@@ -334,6 +334,14 @@
 .operational-table th,
 .operational-table td {
     vertical-align: middle;
+}
+.nota-producto {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-align: left;
+    line-height: 1.45;
 }
 .badge-tipo-pill {
     white-space: nowrap !important;

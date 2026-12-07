@@ -21,9 +21,10 @@ class RoleController extends Controller
 
     public function index()
     {
-        $roles = Role::with('permissions')->withCount('users')->paginate(10);
+        $roles = Role::with(['permissions' => fn ($query) => $query->where('name', '!=', 'ver_ventas')])
+            ->withCount('users')->paginate(10);
         $rolesProtegidos = $this->rolesProtegidos;
-        $totalPermisos = Permission::count();
+        $totalPermisos = Permission::where('name', '!=', 'ver_ventas')->count();
         $totalUsuarios = User::count();
 
         foreach ($roles as $role) {
@@ -36,7 +37,7 @@ class RoleController extends Controller
 
     public function create()
     {
-        $permissions = Permission::orderBy('name')->get();
+        $permissions = Permission::where('name', '!=', 'ver_ventas')->orderBy('name')->get();
         $permissionsGrouped = $this->agruparPermisos($permissions);
         return view('roles.create', compact('permissionsGrouped'));
     }
@@ -66,7 +67,7 @@ class RoleController extends Controller
 
     public function edit(Role $role)
     {
-        $permissions = Permission::orderBy('name')->get();
+        $permissions = Permission::where('name', '!=', 'ver_ventas')->orderBy('name')->get();
         $permissionsGrouped = $this->agruparPermisos($permissions);
         $rolePermissionIds = $role->permissions->pluck('id')->toArray();
         $esProtegido = in_array($role->name, $this->rolesProtegidos);

@@ -72,7 +72,9 @@
 
                     <div class="col-md-6">
                         <label for="nro_identificacion" class="form-label">Solicitante</label>
-                        @if(in_array($cargo, ['Vendedor', 'Vendedor camión']))
+                        @if($usuario->esAdministrador())
+                            <input type="text" class="form-control bg-light" value="{{ $usuario->name }}" readonly>
+                        @elseif(in_array($cargo, ['Vendedor', 'Vendedor camión']))
                             <input type="text" class="form-control bg-light" 
                                 value="{{ $empleado ? $empleado->nombreemp . ' ' . $empleado->apellidoemp : $usuario->name }}" 
                                 readonly>
@@ -120,7 +122,7 @@
                 
                 <div class="p-4 rounded" style="background: var(--surface-hover); border: 1px solid var(--border-light);">
                     <div id="productos-container">
-                        <div class="row row-producto g-3 align-items-end mb-3 pb-3 border-bottom">
+                        <div class="row row-producto g-3 align-items-start mb-3 pb-3 border-bottom">
                             <div class="col-md-4">
                                 <label for="codigoproducto[]" class="form-label font-sm">Producto</label>
                                 <select name="codigoproducto[]" class="form-select producto-select" required>
@@ -138,7 +140,7 @@
                                 <label for="empaque[]" class="form-label font-sm">Tipo de Empaque</label>
                                 <input type="text" name="empaque[]" class="form-control empaque-input bg-light" readonly>
                             </div>
-                            <div class="col-md-2 d-flex gap-2 pb-1">
+                            <div class="col-md-2 d-flex gap-2 pt-md-4 pb-1">
                                 <button type="button" class="btn btn-outline-success btn-add-producto px-3" title="Agregar producto">
                                     <i class="fas fa-plus pointer-events-none"></i>
                                 </button>

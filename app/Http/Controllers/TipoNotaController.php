@@ -11,7 +11,7 @@ use Barryvdh\DomPDF\Facade\Pdf; // ✅ Importación corregida
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
-use Iluminate\Support\Facades\Log; // Asegúrate de importar esto si lo necesitas
+use Illuminate\Support\Facades\Log;
 
 //use Illuminate\Foundation\Auth\Access\AuthorizesRequests; // Asegúrate de importar esto
 
@@ -93,6 +93,7 @@ public function index(Request $request)
 
     $query = TipoNota::with([
         'responsableEmpleado',
+        'solicitanteUsuario',
         'bodega',
         'transaccion',
         'detalles' => function($query) {
@@ -744,9 +745,12 @@ public function index(Request $request)
 // }
 public function store(Request $request)
 {
+    $usuario = $request->user();
+    $esAdministrador = $usuario->esAdministrador();
+
     $request->validate([
         'tiponota' => 'required|string|max:255',
-        'nro_identificacion' => 'required|exists:empleados,nro_identificacion',
+        'nro_identificacion' => $esAdministrador ? 'nullable' : 'required|exists:empleados,nro_identificacion',
         'idbodega' => 'required|string|exists:bodegas,idbodega',
         'codigoproducto' => 'required|array|min:1',
         'cantidad' => 'required|array|min:1',
@@ -810,7 +814,9 @@ public function store(Request $request)
         $nota = TipoNota::create([
             'codigo' => $nuevoCodigo,
             'tiponota' => $request->tiponota,
-            'nro_identificacion' => $request->nro_identificacion,
+            'nro_identificacion' => $esAdministrador ? $usuario->empleado?->nro_identificacion : $request->nro_identificacion,
+            'solicitante_usuario_id' => $esAdministrador ? $usuario->id : null,
+            'solicitante_nombre' => $esAdministrador ? $usuario->name : null,
             'idbodega' => $request->idbodega,
             'fechanota' => now(),
         ]);
@@ -895,7 +901,7 @@ public function debug($codigo)
      */
     public function show($codigo)
     {
-        $tipoNota = TipoNota::with(['responsableEmpleado', 'bodega', 'detalles.producto'])
+        $tipoNota = TipoNota::with(['responsableEmpleado', 'solicitanteUsuario', 'bodega', 'detalles.producto'])
             ->where('codigo', $codigo)
             ->firstOrFail();
 
@@ -981,7 +987,7 @@ public function debug($codigo)
      */
     public function edit($codigo)
     {
-        $tipoNota = TipoNota::with(['detalles', 'transaccion'])->where('codigo', $codigo)->firstOrFail();
+        $tipoNota = TipoNota::with(['detalles', 'transaccion', 'responsableEmpleado', 'solicitanteUsuario'])->where('codigo', $codigo)->firstOrFail();
         
         // Verificar si la nota ya está confirmada
         if ($tipoNota->transaccion) {
@@ -1001,6 +1007,7 @@ public function debug($codigo)
     public function update(Request $request, $codigo)
     {
         $tipoNota = TipoNota::with('transaccion')->where('codigo', $codigo)->firstOrFail();
+        $esAdministrador = $request->user()->esAdministrador();
         
         // Verificar si la nota ya está confirmada
         if ($tipoNota->transaccion) {
@@ -1009,7 +1016,7 @@ public function debug($codigo)
         
         $request->validate([
             'tiponota' => 'required|string|max:255',
-            'nro_identificacion' => 'required|exists:empleados,nro_identificacion',
+            'nro_identificacion' => $esAdministrador ? 'nullable' : 'required|exists:empleados,nro_identificacion',
             'idbodega' => 'required|string|exists:bodegas,idbodega',
             'codigoproducto' => 'required|array|min:1',
             'cantidad' => 'required|array|min:1',
@@ -1020,7 +1027,7 @@ public function debug($codigo)
 
             $tipoNota->update([
                 'tiponota' => $request->tiponota,
-                'nro_identificacion' => $request->nro_identificacion,
+                'nro_identificacion' => $esAdministrador ? $tipoNota->nro_identificacion : $request->nro_identificacion,
                 'idbodega' => $request->idbodega,
             ]);
 
@@ -1086,7 +1093,7 @@ public function debug($codigo)
     public function generarPDF($codigo)
     {
         // Buscar la nota por código
-        $nota = TipoNota::with(['responsableEmpleado', 'bodega', 'detalles.producto', 'transaccion'])
+        $nota = TipoNota::with(['responsableEmpleado', 'solicitanteUsuario', 'bodega', 'detalles.producto', 'transaccion'])
             ->where('codigo', $codigo)
             ->firstOrFail();
 

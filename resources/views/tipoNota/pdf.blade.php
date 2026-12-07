@@ -130,8 +130,7 @@
         <tr>
             <td class="info-label">Solicitante:</td>
             <td class="info-value">
-                {{ $nota->responsableEmpleado->nombreemp ?? 'N/A' }} 
-                {{ $nota->responsableEmpleado->apellidoemp ?? '' }}
+                {{ $nota->nombre_solicitante }}
             </td>
             <td class="info-label">Estado:</td>
             <td class="info-value">

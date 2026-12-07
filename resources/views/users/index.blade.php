@@ -266,7 +266,7 @@
                                     @endif
                                 </td>
                                 <td class="py-3">
-                                    @php $directPerms = $user->getDirectPermissions(); @endphp
+                                    @php $directPerms = $user->getDirectPermissions()->where('name', '!=', 'ver_ventas'); @endphp
                                     @if($directPerms->isNotEmpty())
                                         <span class="badge rounded-pill px-2.5 py-1" style="background: rgba(0, 151, 167, 0.1); color: var(--primary); font-size: 11.5px; border: 1px solid rgba(0, 151, 167, 0.2);">
                                             <i class="fas fa-plus-circle me-1"></i>{{ $directPerms->count() }} personalizado{{ $directPerms->count() > 1 ? 's' : '' }}

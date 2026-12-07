@@ -19,6 +19,8 @@ class TipoNota extends Model
         'codigo',
         'tiponota',
         'nro_identificacion',
+        'solicitante_usuario_id',
+        'solicitante_nombre',
         'idbodega',
         'fechanota',
     ];
@@ -37,6 +39,23 @@ class TipoNota extends Model
     public function responsableEmpleado()
     {
         return $this->belongsTo(Empleado::class, 'nro_identificacion', 'nro_identificacion');
+    }
+
+    public function solicitanteUsuario()
+    {
+        return $this->belongsTo(User::class, 'solicitante_usuario_id');
+    }
+
+    public function getNombreSolicitanteAttribute(): string
+    {
+        if ($this->solicitante_nombre) {
+            return $this->solicitante_nombre;
+        }
+
+        $empleado = $this->responsableEmpleado;
+        return $empleado
+            ? trim($empleado->nombreemp . ' ' . $empleado->apellidoemp)
+            : ($this->solicitanteUsuario?->name ?? 'N/A');
     }
 
     public function bodega()

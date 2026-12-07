@@ -50,7 +50,7 @@ class UserController extends Controller
     public function edit(User $user)
     {
         $roles = Role::all();
-        $permissions = Permission::orderBy('name')->get();
+        $permissions = Permission::where('name', '!=', 'ver_ventas')->orderBy('name')->get();
         $permissionsGrouped = $this->agruparPermisos($permissions);
         $directPermissions = $user->getDirectPermissions()->pluck('id')->toArray();
 

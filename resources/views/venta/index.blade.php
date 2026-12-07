@@ -20,7 +20,7 @@
                     </a>
                 </li>
                 @if(isset($bodega))
-                    @can('ver bodegas')
+                    @can('viewAny', \App\Models\Bodega::class)
                     <li class="breadcrumb-item">
                         <a href="{{ route('bodegas.index') }}" class="text-decoration-none text-muted">Bodegas</a>
                     </li>

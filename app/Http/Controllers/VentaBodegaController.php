@@ -20,6 +20,7 @@ class VentaBodegaController extends Controller
         $this->authorize('create', \App\Models\Venta::class);
 
         $bodega = Bodega::findOrFail($bodega_id);
+        $this->authorize('view', $bodega);
 
         // Calcula el próximo número de venta SOLO para esta bodega
         $nroVenta = \App\Models\Venta::where('bodega_id', $bodega_id)->max('nro_venta');
@@ -55,6 +56,7 @@ class VentaBodegaController extends Controller
     {
         @set_time_limit(120);
         $this->authorize('create', \App\Models\Venta::class);
+        $this->authorize('view', Bodega::findOrFail($bodega_id));
         // Depuración
          //dd($request->all());
 
@@ -227,6 +229,7 @@ class VentaBodegaController extends Controller
         $this->authorize('viewAny', \App\Models\Venta::class);
 
         $bodega = Bodega::findOrFail($bodega_id);
+        $this->authorize('view', $bodega);
 
         // Métricas globales acumuladas para los KPI cards superiores
         $todasVentas = Venta::where('bodega_id', $bodega_id)->with('abonos')->get();
@@ -266,6 +269,13 @@ class VentaBodegaController extends Controller
     public function index()
     {
         $this->authorize('viewAny', \App\Models\Venta::class);
+
+        if (auth()->user()->hasRole('Vendedor')) {
+            $bodegaId = auth()->user()->empleado?->idbodega;
+            abort_if($bodegaId === null, 403);
+
+            return redirect()->route('venta.index.bodega', $bodegaId);
+        }
 
         // Métricas globales acumuladas para los KPI cards superiores
         $todasVentas = Venta::with('abonos')->get();
@@ -426,8 +436,13 @@ class VentaBodegaController extends Controller
     public function exportarVentas(Request $request)
     {
         $this->authorize('viewAny', \App\Models\Venta::class);
+        $bodegaId = $request->bodega_id;
+        if (auth()->user()->hasRole('Vendedor')) {
+            $bodegaId = auth()->user()->empleado?->idbodega;
+            abort_if($bodegaId === null || ($request->filled('bodega_id') && (string) $request->bodega_id !== (string) $bodegaId), 403);
+        }
         $ventas = Venta::with(['detalles.producto', 'abonos', 'clienteRelacion'])
-            ->when($request->bodega_id, fn($q) => $q->where('bodega_id', $request->bodega_id))
+            ->when($bodegaId, fn($q) => $q->where('bodega_id', $bodegaId))
             ->when($request->cliente, fn($q) => $q->where(function($query) use ($request) {
                 $query->where('cliente', 'like', '%'.$request->cliente.'%')
                       ->orWhereHas('clienteRelacion', function($cq) use ($request) {

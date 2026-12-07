@@ -20,7 +20,7 @@ class HomeController extends Controller
             return redirect()->route('login');
         }
 
-        if (!$user->can('ver dashboard general') && $user->empleado && $user->empleado->bodega) {
+        if (($user->hasRole('Vendedor') || !$user->can('ver dashboard general')) && $user->empleado && $user->empleado->bodega) {
             $bodega = $user->empleado->bodega;
             $id = $bodega->idbodega;
 
@@ -72,6 +72,10 @@ class HomeController extends Controller
             ]);
         }
 
+        if ($user->hasRole('Vendedor')) {
+            return view('home', ['bodegas' => collect()]);
+        }
+
         // Otros cargos ven todas las bodegas
         $bodegas = Bodega::all();
         return view('home', compact('bodegas'));
@@ -84,7 +88,7 @@ class HomeController extends Controller
             return redirect()->route('login');
         }
 
-        if (!$user->can('ver dashboard general')) {
+        if ($user->hasRole('Vendedor') || !$user->can('ver dashboard general')) {
             abort(403, 'No tienes permiso para ver el dashboard general.');
         }
 
@@ -103,7 +107,7 @@ class HomeController extends Controller
             return redirect()->route('login');
         }
 
-        if (!$user->can('ver dashboard general')) {
+        if ($user->hasRole('Vendedor') || !$user->can('ver dashboard general')) {
             abort(403, 'No tienes permiso para ver bodegas de otros usuarios.');
         }
 

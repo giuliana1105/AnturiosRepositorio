@@ -9,12 +9,19 @@ class BodegaPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->can('ver bodegas');
+        return !$user->hasRole('Vendedor') && $user->can('ver bodegas');
     }
 
     public function view(User $user, Bodega $bodega): bool
     {
-        return $user->can('ver bodegas');
+        $asignada = $user->empleado?->idbodega !== null
+            && (string) $user->empleado->idbodega === (string) $bodega->idbodega;
+
+        if ($user->hasRole('Vendedor')) {
+            return $asignada;
+        }
+
+        return $user->can('ver bodegas') || $asignada;
     }
 
     public function create(User $user): bool

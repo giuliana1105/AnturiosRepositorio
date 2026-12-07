@@ -14,7 +14,7 @@
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0" style="font-size: 13px;">
-                @can('ver bodegas')
+                @can('viewAny', \App\Models\Bodega::class)
                 <li class="breadcrumb-item">
                     <a href="{{ route('bodegas.index') }}" class="text-decoration-none text-muted">
                         <i class="fas fa-warehouse me-1 text-primary"></i> Bodegas
@@ -46,7 +46,7 @@
         </div>
 
         <div class="d-flex flex-wrap align-items-center gap-2">
-            @can('ver bodegas')
+            @can('viewAny', \App\Models\Bodega::class)
                 <a href="{{ route('bodegas.index') }}" class="btn btn-sm btn-outline-secondary rounded-3 px-3 py-2 fw-medium">
                     <i class="fas fa-arrow-left me-1"></i> Volver
                 </a>
@@ -56,7 +56,7 @@
                 </a>
             @endcan
 
-            @can('ver bodegas')
+            @can('viewAny', \App\Models\Bodega::class)
                 <a href="{{ route('bodega.stock.pdf', $bodega->idbodega) }}" target="_blank" class="btn btn-sm btn-outline-danger rounded-3 px-3 py-2 fw-medium">
                     <i class="fas fa-file-pdf me-1"></i> Exportar Stock PDF
                 </a>

@@ -112,7 +112,6 @@ class UserSeeder extends Seeder
         $roleVendedor->syncPermissions([
             'ver dashboard vendedor',
             'ver productos',
-            'ver bodegas',
             'ver notas',
             'crear nota',
             'ver transacciones',

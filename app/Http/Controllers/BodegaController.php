@@ -109,9 +109,9 @@ public function stockPdf($id)
     /**
      * Display the specified resource.
      */
-    public function show($id)
+    public function show(Bodega $bodega)
     {
-        $bodega = Bodega::findOrFail($id);
+        $id = $bodega->idbodega;
 
         // Productos en stock en la bodega
         $productosEnBodega = DB::table('productos_bodega as pb')

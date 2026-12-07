@@ -1687,7 +1687,7 @@
                 </div>
                 @endif
 
-                @if(auth()->user()->can('ver empleados') || auth()->user()->can('ver bodegas') || auth()->user()->can('ver usuarios') || auth()->user()->can('ver roles') || auth()->user()->can('ver auditorias'))
+                @if(auth()->user()->can('ver empleados') || \Illuminate\Support\Facades\Gate::allows('viewAny', \App\Models\Bodega::class) || auth()->user()->can('ver usuarios') || auth()->user()->can('ver roles') || auth()->user()->can('ver auditorias'))
                 <div class="nav-section-title">Configuración</div>
                 
                 <a href="#adminSubmenu" data-bs-toggle="collapse" class="sidebar-link" aria-expanded="false">
@@ -1702,7 +1702,7 @@
                             <i class="fas fa-id-card me-2"></i>Empleados
                         </a>
                         @endcan
-                        @can('ver bodegas')
+                        @can('viewAny', \App\Models\Bodega::class)
                         <a href="{{ route('bodegas.index') }}" class="collapse-item">
                             <i class="fas fa-store me-2"></i>Bodegas
                         </a>
@@ -1758,7 +1758,7 @@
                 <div style="position: relative; z-index: 1;">
                     
                     <!-- Dynamic Breadcrumbs -->
-                    @if(!request()->routeIs('home') && !request()->routeIs('login'))
+                    @if(!request()->routeIs('home', 'login', 'venta.index', 'venta.index.bodega'))
                     <div class="mb-4">
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb bg-transparent p-0 m-0">

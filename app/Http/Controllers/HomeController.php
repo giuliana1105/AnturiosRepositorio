@@ -30,7 +30,8 @@ class HomeController extends Controller
                 ->where('pb.bodega_id', $id)
                 ->where('pb.es_envio', true) // Solo envíos normales
                 ->select('p.codigo', 'p.nombre', 'pb.cantidad', 'pb.fecha')
-                ->orderBy('pb.fecha', 'desc')
+                ->orderByDesc('pb.created_at')
+                ->orderByDesc('pb.id')
                 ->get();
 
             // Productos devueltos desde esta bodega
@@ -39,7 +40,8 @@ class HomeController extends Controller
                 ->where('pb.bodega_id', $id)
                 ->where('pb.es_devolucion', true)
                 ->select('p.codigo', 'p.nombre', 'pb.cantidad', 'pb.fecha')
-                ->orderBy('pb.fecha', 'desc')
+                ->orderByDesc('pb.created_at')
+                ->orderByDesc('pb.id')
                 ->get();
 
             // Productos en bodega (stock actual) - optimizado con JOIN
@@ -55,6 +57,8 @@ class HomeController extends Controller
                 ->where('pb.bodega_id', $id)
                 ->groupBy('p.codigo', 'p.nombre', 'p.descripcion', 'p.tipoempaque')
                 ->havingRaw('SUM(CASE WHEN pb.es_devolucion = false THEN pb.cantidad ELSE 0 END) - SUM(CASE WHEN pb.es_devolucion = true THEN pb.cantidad ELSE 0 END) > 0')
+                ->orderByRaw('MAX(pb.created_at) DESC')
+                ->orderByDesc('p.codigo')
                 ->get()
                 ->map(fn($row) => [
                     'codigo'      => $row->codigo,
@@ -77,7 +81,7 @@ class HomeController extends Controller
         }
 
         // Otros cargos ven todas las bodegas
-        $bodegas = Bodega::all();
+        $bodegas = Bodega::orderByDesc('created_at')->orderByDesc('idbodega')->get();
         return view('home', compact('bodegas'));
     }
 
@@ -119,7 +123,8 @@ class HomeController extends Controller
             ->where('pb.bodega_id', $id)
             ->where('pb.es_devolucion', false) // Solo envíos normales
             ->select('p.codigo', 'p.nombre', 'pb.cantidad', 'pb.fecha')
-            ->orderBy('pb.fecha', 'desc')
+            ->orderByDesc('pb.created_at')
+            ->orderByDesc('pb.id')
             ->get();
 
         // Productos devueltos desde esta bodega
@@ -128,7 +133,8 @@ class HomeController extends Controller
             ->where('pb.bodega_id', $id)
             ->where('pb.es_devolucion', true)
             ->select('p.codigo', 'p.nombre', 'pb.cantidad', 'pb.fecha')
-            ->orderBy('pb.fecha', 'desc')
+            ->orderByDesc('pb.created_at')
+            ->orderByDesc('pb.id')
             ->get();
 
         // Productos en bodega (stock actual) - optimizado con JOIN
@@ -144,6 +150,8 @@ class HomeController extends Controller
             ->where('pb.bodega_id', $id)
             ->groupBy('p.codigo', 'p.nombre', 'p.descripcion', 'p.tipoempaque')
             ->havingRaw('SUM(CASE WHEN pb.es_devolucion = false THEN pb.cantidad ELSE 0 END) - SUM(CASE WHEN pb.es_devolucion = true THEN pb.cantidad ELSE 0 END) > 0')
+            ->orderByRaw('MAX(pb.created_at) DESC')
+            ->orderByDesc('p.codigo')
             ->get()
             ->map(fn($row) => [
                 'codigo'      => $row->codigo,
@@ -168,7 +176,8 @@ class HomeController extends Controller
             ->join('productos as p', 'pb.producto_id', '=', 'p.codigo')
             ->where('pb.bodega_id', $id)
             ->select('p.codigo', 'p.nombre', 'pb.cantidad', 'pb.fecha', 'pb.es_devolucion', 'pb.tipo_movimiento')
-            ->orderBy('pb.fecha', 'desc')
+            ->orderByDesc('pb.created_at')
+            ->orderByDesc('pb.id')
             ->get();
         
         dd($registros);

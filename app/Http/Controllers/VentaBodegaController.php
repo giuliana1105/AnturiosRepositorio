@@ -246,7 +246,8 @@ class VentaBodegaController extends Controller
         // Ventas paginadas a 10 registros por página
         $ventas = Venta::where('bodega_id', $bodega_id)
             ->with(['bodega', 'abonos', 'clienteRelacion'])
-            ->orderBy('id', 'desc')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->paginate(10);
 
         // Calcula el saldo usando abonos precargados para la página actual
@@ -291,7 +292,8 @@ class VentaBodegaController extends Controller
 
         // Ventas paginadas a 10 registros por página
         $ventas = Venta::with(['bodega', 'abonos', 'clienteRelacion'])
-            ->orderBy('id', 'desc')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->paginate(10);
 
         foreach ($ventas as $venta) {
@@ -315,7 +317,8 @@ class VentaBodegaController extends Controller
         $this->authorize('view', $venta);
         $abonos = [];
         if ($venta->tipo_pago === 'Crédito') {
-            $abonos = \App\Models\Abono::where('venta_id', $venta->id)->get();
+            $abonos = \App\Models\Abono::where('venta_id', $venta->id)
+                ->orderByDesc('created_at')->orderByDesc('id')->get();
         }
         return view('venta.show', compact('venta', 'abonos'));
     }
@@ -324,7 +327,8 @@ class VentaBodegaController extends Controller
     {
         $venta = Venta::with(['bodega', 'detalles.producto', 'clienteRelacion'])->findOrFail($id);
         $this->authorize('manageCuentasPorCobrar', $venta);
-        $abonos = \App\Models\Abono::where('venta_id', $venta->id)->get();
+        $abonos = \App\Models\Abono::where('venta_id', $venta->id)
+            ->orderByDesc('created_at')->orderByDesc('id')->get();
         $saldo = $venta->total_venta - $abonos->sum('abono');
         return view('venta.abono', compact('venta', 'abonos', 'saldo'));
     }
@@ -463,6 +467,8 @@ class VentaBodegaController extends Controller
             ->when($request->dia, fn($q) => $q->whereDate('fecha', $request->dia))
             ->when($request->fecha_inicio, fn($q) => $q->whereDate('fecha', '>=', $request->fecha_inicio))
             ->when($request->fecha_fin, fn($q) => $q->whereDate('fecha', '<=', $request->fecha_fin))
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->get();
 
         // Calcula el saldo para cada venta de crédito

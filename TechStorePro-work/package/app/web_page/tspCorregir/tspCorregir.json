@@ -1,0 +1,664 @@
+{
+  "id": "tspCorregir",
+  "name": "tspCorregir",
+  "type": "form",
+  "uuid": "23c03cad-362b-4f22-8b5c-4154cf48df12",
+  "modelVersion": "2.6",
+  "lastUpdate": 1796701039001,
+  "description": "Revise la nota del comercial o el resultado de stock y vuelva a ingresar los datos del pedido.",
+  "rows": [
+    [
+      {
+        "type": "formContainer",
+        "dimension": {
+          "xs": 12
+        },
+        "propertyValues": {
+          "cssClasses": {
+            "type": "constant",
+            "value": ""
+          },
+          "hidden": {
+            "type": "constant",
+            "value": false
+          }
+        },
+        "reference": "d0625fe9-03c8-47c5-9456-47abfab587af",
+        "hasValidationError": false,
+        "id": "pbFormContainer",
+        "container": {
+          "type": "container",
+          "dimension": {
+            "xs": 12
+          },
+          "propertyValues": {},
+          "reference": "bee8402d-072a-489d-9012-f78dc656275c",
+          "hasValidationError": false,
+          "id": "pbContainer",
+          "rows": [
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "level": {
+                    "type": "constant",
+                    "value": "Level 2"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "Corregir pedido"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  }
+                },
+                "reference": "0eb217e4-0d10-4055-9dff-ff23e14c084b",
+                "hasValidationError": false,
+                "id": "pbTitle",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "allowHtml": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "hidden": {
+                    "type": "expression",
+                    "value": "!formOutput._submitError.message"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": "alert alert-danger col-lg-6 col-lg-offset-3"
+                  },
+                  "label": {
+                    "type": "interpolation"
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "Revise la nota del comercial o el resultado de stock y vuelva a ingresar los datos del pedido."
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 4
+                  }
+                },
+                "reference": "9076605c-cde6-4214-8edd-f815f6206a60",
+                "hasValidationError": false,
+                "id": "pbText",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "allowHtml": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "hidden": {
+                    "type": "expression",
+                    "value": "!formOutput._submitError.message"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": "alert alert-danger col-lg-6 col-lg-offset-3"
+                  },
+                  "label": {
+                    "type": "interpolation"
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "Pedido {{pedido.persistenceId}} · {{pedido.sku}} × {{pedido.cantidad}} | Estado: {{pedido.estado}}\nDirección: {{pedido.direccion}} | Total: {{pedido.total | currency:\"USD \"}} | Nota: {{pedido.nota}} | Guía: {{pedido.guia}}"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 4
+                  }
+                },
+                "reference": "0d773adf-5c51-4796-b6c1-fa4f02b44731",
+                "hasValidationError": false,
+                "id": "pbText",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "id": "pbSelect",
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "reference": "19d5eda0-5a61-470d-8c37-94a997d88838",
+                "hasValidationError": false,
+                "propertyValues": {
+                  "label": {
+                    "type": "interpolation",
+                    "value": "Producto"
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 1
+                  },
+                  "required": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "availableValues": {
+                    "type": "variable",
+                    "value": "skuOpciones"
+                  },
+                  "displayedKey": {
+                    "type": "constant",
+                    "value": "label"
+                  },
+                  "returnedKey": {
+                    "type": "constant",
+                    "value": "value"
+                  },
+                  "value": {
+                    "type": "variable",
+                    "value": "formInput.sku"
+                  },
+                  "placeholder": {
+                    "type": "interpolation",
+                    "value": "Seleccione una opción"
+                  }
+                }
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 1
+                  },
+                  "readOnly": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "label": {
+                    "type": "interpolation",
+                    "value": "Cantidad"
+                  },
+                  "placeholder": {
+                    "type": "constant"
+                  },
+                  "type": {
+                    "type": "constant",
+                    "value": "number"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "value": {
+                    "type": "variable",
+                    "value": "formInput.cantidad"
+                  },
+                  "required": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "minLength": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "maxLength": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "debounce": {
+                    "type": "constant",
+                    "value": 0
+                  },
+                  "min": {
+                    "type": "constant",
+                    "value": 1
+                  },
+                  "max": {
+                    "type": "constant",
+                    "value": 100
+                  },
+                  "step": {
+                    "type": "constant",
+                    "value": 1
+                  }
+                },
+                "reference": "33071709-f6a8-4730-83bf-59c079249e92",
+                "hasValidationError": false,
+                "id": "pbInput",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 1
+                  },
+                  "readOnly": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "label": {
+                    "type": "interpolation",
+                    "value": "Dirección de entrega"
+                  },
+                  "placeholder": {
+                    "type": "constant"
+                  },
+                  "type": {
+                    "type": "constant",
+                    "value": "text"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "value": {
+                    "type": "variable",
+                    "value": "formInput.direccion"
+                  },
+                  "required": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "minLength": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "maxLength": {
+                    "type": "constant",
+                    "value": 255
+                  },
+                  "debounce": {
+                    "type": "constant",
+                    "value": 0
+                  },
+                  "min": {
+                    "type": "constant"
+                  },
+                  "max": {
+                    "type": "constant"
+                  },
+                  "step": {
+                    "type": "constant",
+                    "value": 1
+                  }
+                },
+                "reference": "8c772865-a781-4537-a5e2-415a1198d1fe",
+                "hasValidationError": false,
+                "id": "pbInput",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "removeItem": {
+                    "type": "variable"
+                  },
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "buttonStyle": {
+                    "type": "constant",
+                    "value": "primary"
+                  },
+                  "label": {
+                    "type": "interpolation",
+                    "value": "Completar tarea"
+                  },
+                  "dataToSend": {
+                    "type": "expression",
+                    "value": "formOutput"
+                  },
+                  "dataFromError": {
+                    "type": "variable",
+                    "value": "submitError"
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "collectionPosition": {
+                    "type": "constant"
+                  },
+                  "targetUrlOnSuccess": {
+                    "type": "interpolation",
+                    "value": "/bonita/apps/user-app/"
+                  },
+                  "action": {
+                    "type": "constant",
+                    "value": "Submit task"
+                  },
+                  "collectionToModify": {
+                    "type": "variable"
+                  },
+                  "valueToAdd": {
+                    "type": "expression"
+                  },
+                  "disabled": {
+                    "type": "expression",
+                    "value": "$form.$invalid"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "center"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "assign": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "url": {
+                    "type": "interpolation"
+                  },
+                  "responseStatusCode": {
+                    "type": "variable"
+                  },
+                  "dataFromSuccess": {
+                    "type": "variable"
+                  },
+                  "closeOnSuccess": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "modalId": {
+                    "type": "constant",
+                    "value": ""
+                  }
+                },
+                "reference": "38c6d0bb-c26c-4e93-85ed-eda2af027509",
+                "hasValidationError": false,
+                "id": "pbButton",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "allowHtml": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "hidden": {
+                    "type": "expression",
+                    "value": "!submitError"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": "alert alert-danger col-lg-6 col-lg-offset-3"
+                  },
+                  "label": {
+                    "type": "interpolation"
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "{{submitError.message}} {{submitError.explanations.join(\" \")}}"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 4
+                  }
+                },
+                "reference": "3bff9ece-07f4-4bb6-b398-8ee73f8ae34b",
+                "hasValidationError": false,
+                "id": "pbText",
+                "description": ""
+              }
+            ]
+          ]
+        }
+      }
+    ]
+  ],
+  "variables": {
+    "formInput": {
+      "type": "json",
+      "value": [
+        "{\"sku\":null,\"cantidad\":1,\"direccion\":null}"
+      ],
+      "exposed": false
+    },
+    "formOutput": {
+      "type": "expression",
+      "value": [
+        "return $data.formInput;"
+      ],
+      "exposed": false
+    },
+    "taskId": {
+      "type": "urlparameter",
+      "value": [
+        "id"
+      ],
+      "exposed": false
+    },
+    "context": {
+      "type": "url",
+      "value": [
+        "../API/bpm/userTask/{{taskId}}/context"
+      ],
+      "exposed": false
+    },
+    "pedido": {
+      "type": "url",
+      "value": [
+        "../{{context.pedido_ref.link}}"
+      ],
+      "exposed": false
+    },
+    "skuOpciones": {
+      "type": "json",
+      "value": [
+        "[{\"value\":\"LAP-14\",\"label\":\"Portátil 14 pulgadas · USD 799,00\"},{\"value\":\"MON-27\",\"label\":\"Monitor 27 pulgadas · USD 259,90\"},{\"value\":\"SSD-1T\",\"label\":\"SSD 1 TB · USD 89,50\"}]"
+      ],
+      "exposed": false
+    },
+    "submitError": {
+      "type": "json",
+      "value": [
+        "null"
+      ],
+      "exposed": false
+    }
+  },
+  "assets": [],
+  "inactiveAssets": [],
+  "webResources": [],
+  "hasValidationError": false
+}

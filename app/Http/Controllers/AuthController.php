@@ -77,6 +77,12 @@ class AuthController extends Controller
             ]);
         }
 
+        if (Hash::check($request->password, $user->password)) {
+            return back()->withErrors([
+                'password' => 'La nueva contraseña debe ser diferente de la contraseña actual.',
+            ]);
+        }
+
         $user->password = $request->password;
         $user->must_change_password = false;
         $user->save();

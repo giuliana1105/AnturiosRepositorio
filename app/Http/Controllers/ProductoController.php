@@ -38,7 +38,7 @@ class ProductoController extends Controller
             $query->where('tipoempaque', $request->tipoempaque);
         }
 
-        $productos = $query->orderBy('nombre', 'ASC')->paginate(10)->appends($request->all());
+        $productos = $query->orderByDesc('created_at')->orderByDesc('codigo')->paginate(10)->appends($request->all());
 
         // Estadísticas y filtros para el panel KPI
         $totalProductos = Producto::count();

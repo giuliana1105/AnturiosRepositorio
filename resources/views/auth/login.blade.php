@@ -572,16 +572,16 @@
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 28px;
-            max-width: 1100px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1240px;
             margin: 0 auto;
         }
 
         .service-card {
             background: var(--off-white);
             border-radius: var(--radius-lg);
-            padding: 40px 32px;
+            padding: 32px 24px;
             transition: var(--transition);
             border: 1px solid transparent;
             position: relative;
@@ -646,6 +646,20 @@
             font-weight: 400;
         }
 
+        @media (max-width: 960px) {
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 680px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+        }
+
         /* ===== STATS SECTION ===== */
         .stats {
             background: linear-gradient(160deg, var(--dark) 0%, #16213E 50%, var(--dark-soft) 100%);
@@ -678,8 +692,8 @@
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 32px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
             max-width: 900px;
             margin: 0 auto;
             position: relative;
@@ -689,6 +703,9 @@
         .stat-card {
             text-align: center;
             padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             border-radius: var(--radius-lg);
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
@@ -707,7 +724,11 @@
             font-size: 2.8rem;
             font-weight: 800;
             color: var(--white);
-            margin-bottom: 6px;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
             line-height: 1;
         }
 
@@ -717,10 +738,30 @@
         }
 
         .stat-label {
-            font-size: 0.88rem;
-            color: rgba(255,255,255,0.55);
-            font-weight: 400;
-            letter-spacing: 1px;
+            font-size: 0.94rem;
+            color: var(--white);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            border-radius: 18px;
+            color: var(--primary-light);
+            background: rgba(255,255,255,0.1);
+            font-size: 1.6rem;
+        }
+
+        .stat-detail {
+            margin: 10px 0 0;
+            color: rgba(255,255,255,0.68);
+            font-size: 0.82rem;
+            line-height: 1.5;
         }
 
         /* ===== CTA SECTION ===== */
@@ -1607,8 +1648,9 @@
             }
 
             .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: 1fr;
                 gap: 16px;
+                max-width: 420px;
             }
 
             .stat-number {
@@ -1843,36 +1885,29 @@
     <section class="section stats" id="estadisticas">
         <div class="section-header fade-in">
             <span class="section-label">Nuestro Impacto</span>
-            <h2 class="section-title">Cifras que respaldan nuestra experiencia</h2>
+            <h2 class="section-title">Experiencia que se refleja en cada operación</h2>
             <p class="section-desc">
-                Años de compromiso y dedicación nos han permitido consolidarnos como un referente en el sector de importación.
+                Trayectoria, variedad y atención cuidadosa para acompañar cada pedido.
             </p>
         </div>
 
         <div class="stats-grid">
             <div class="stat-card fade-in">
                 <div class="stat-number">
-                    <span class="counter" data-target="10">0</span><span class="stat-suffix">+</span>
+                    <span class="counter" data-target="20">0</span><span class="stat-suffix">+</span>
                 </div>
                 <div class="stat-label">Años de Experiencia</div>
+                <p class="stat-detail">Una trayectoria dedicada al sector de importación.</p>
             </div>
             <div class="stat-card fade-in">
-                <div class="stat-number">
-                    <span class="counter" data-target="500">0</span><span class="stat-suffix">+</span>
-                </div>
-                <div class="stat-label">Productos Gestionados</div>
+                <div class="stat-icon" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+                <div class="stat-label">Atención Personalizada</div>
+                <p class="stat-detail">Acompañamiento cercano en cada pedido.</p>
             </div>
             <div class="stat-card fade-in">
-                <div class="stat-number">
-                    <span class="counter" data-target="50">0</span><span class="stat-suffix">+</span>
-                </div>
-                <div class="stat-label">Clientes Satisfechos</div>
-            </div>
-            <div class="stat-card fade-in">
-                <div class="stat-number">
-                    <span class="counter" data-target="5">0</span><span class="stat-suffix">+</span>
-                </div>
-                <div class="stat-label">Bodegas Activas</div>
+                <div class="stat-icon" aria-hidden="true"><i class="fas fa-boxes"></i></div>
+                <div class="stat-label">Inventario Organizado</div>
+                <p class="stat-detail">Seguimiento de existencias y movimientos.</p>
             </div>
         </div>
     </section>

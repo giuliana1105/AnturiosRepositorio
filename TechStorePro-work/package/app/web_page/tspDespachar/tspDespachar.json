@@ -1,0 +1,509 @@
+{
+  "id": "tspDespachar",
+  "name": "tspDespachar",
+  "type": "form",
+  "uuid": "7141042b-e1ec-4b53-b6c7-eeaff2eca387",
+  "modelVersion": "2.6",
+  "lastUpdate": 1796701039020,
+  "description": "Registre la guía de transporte.",
+  "rows": [
+    [
+      {
+        "type": "formContainer",
+        "dimension": {
+          "xs": 12
+        },
+        "propertyValues": {
+          "cssClasses": {
+            "type": "constant",
+            "value": ""
+          },
+          "hidden": {
+            "type": "constant",
+            "value": false
+          }
+        },
+        "reference": "cd8b9319-7b9c-4957-913a-b47cc6395c27",
+        "hasValidationError": false,
+        "id": "pbFormContainer",
+        "container": {
+          "type": "container",
+          "dimension": {
+            "xs": 12
+          },
+          "propertyValues": {},
+          "reference": "2722bb15-5d1c-4dab-9612-ac455a86be13",
+          "hasValidationError": false,
+          "id": "pbContainer",
+          "rows": [
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "level": {
+                    "type": "constant",
+                    "value": "Level 2"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "Registrar despacho"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  }
+                },
+                "reference": "97d35f10-ba5a-44e6-8917-f21befbf783e",
+                "hasValidationError": false,
+                "id": "pbTitle",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "allowHtml": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "hidden": {
+                    "type": "expression",
+                    "value": "!formOutput._submitError.message"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": "alert alert-danger col-lg-6 col-lg-offset-3"
+                  },
+                  "label": {
+                    "type": "interpolation"
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "Registre la guía de transporte."
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 4
+                  }
+                },
+                "reference": "c5a6f7bd-1466-47d8-bd4a-3907676eb919",
+                "hasValidationError": false,
+                "id": "pbText",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "allowHtml": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "hidden": {
+                    "type": "expression",
+                    "value": "!formOutput._submitError.message"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": "alert alert-danger col-lg-6 col-lg-offset-3"
+                  },
+                  "label": {
+                    "type": "interpolation"
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "Pedido {{pedido.persistenceId}} · {{pedido.sku}} × {{pedido.cantidad}} | Estado: {{pedido.estado}}\nDirección: {{pedido.direccion}} | Total: {{pedido.total | currency:\"USD \"}} | Nota: {{pedido.nota}} | Guía: {{pedido.guia}}"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 4
+                  }
+                },
+                "reference": "cfc689b9-25ff-4e5c-b0b4-0be5d09288a0",
+                "hasValidationError": false,
+                "id": "pbText",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 1
+                  },
+                  "readOnly": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "label": {
+                    "type": "interpolation",
+                    "value": "Número de guía"
+                  },
+                  "placeholder": {
+                    "type": "constant"
+                  },
+                  "type": {
+                    "type": "constant",
+                    "value": "text"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "value": {
+                    "type": "variable",
+                    "value": "formInput.guia"
+                  },
+                  "required": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "minLength": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "maxLength": {
+                    "type": "constant",
+                    "value": 255
+                  },
+                  "debounce": {
+                    "type": "constant",
+                    "value": 0
+                  },
+                  "min": {
+                    "type": "constant"
+                  },
+                  "max": {
+                    "type": "constant"
+                  },
+                  "step": {
+                    "type": "constant",
+                    "value": 1
+                  }
+                },
+                "reference": "93696b46-d17f-4a84-9a8f-a9e149c5a020",
+                "hasValidationError": false,
+                "id": "pbInput",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "removeItem": {
+                    "type": "variable"
+                  },
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "buttonStyle": {
+                    "type": "constant",
+                    "value": "primary"
+                  },
+                  "label": {
+                    "type": "interpolation",
+                    "value": "Completar tarea"
+                  },
+                  "dataToSend": {
+                    "type": "expression",
+                    "value": "formOutput"
+                  },
+                  "dataFromError": {
+                    "type": "variable",
+                    "value": "submitError"
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "collectionPosition": {
+                    "type": "constant"
+                  },
+                  "targetUrlOnSuccess": {
+                    "type": "interpolation",
+                    "value": "/bonita/apps/user-app/"
+                  },
+                  "action": {
+                    "type": "constant",
+                    "value": "Submit task"
+                  },
+                  "collectionToModify": {
+                    "type": "variable"
+                  },
+                  "valueToAdd": {
+                    "type": "expression"
+                  },
+                  "disabled": {
+                    "type": "expression",
+                    "value": "$form.$invalid"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "center"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "assign": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "url": {
+                    "type": "interpolation"
+                  },
+                  "responseStatusCode": {
+                    "type": "variable"
+                  },
+                  "dataFromSuccess": {
+                    "type": "variable"
+                  },
+                  "closeOnSuccess": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "modalId": {
+                    "type": "constant",
+                    "value": ""
+                  }
+                },
+                "reference": "db237a8e-2587-4d32-8a4c-2267ebc9ff9c",
+                "hasValidationError": false,
+                "id": "pbButton",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "allowHtml": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "hidden": {
+                    "type": "expression",
+                    "value": "!submitError"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": "alert alert-danger col-lg-6 col-lg-offset-3"
+                  },
+                  "label": {
+                    "type": "interpolation"
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "{{submitError.message}} {{submitError.explanations.join(\" \")}}"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 4
+                  }
+                },
+                "reference": "6bcc18e4-8451-4aa1-8e01-676f9eda0636",
+                "hasValidationError": false,
+                "id": "pbText",
+                "description": ""
+              }
+            ]
+          ]
+        }
+      }
+    ]
+  ],
+  "variables": {
+    "formInput": {
+      "type": "json",
+      "value": [
+        "{\"guia\":null}"
+      ],
+      "exposed": false
+    },
+    "formOutput": {
+      "type": "expression",
+      "value": [
+        "return $data.formInput;"
+      ],
+      "exposed": false
+    },
+    "taskId": {
+      "type": "urlparameter",
+      "value": [
+        "id"
+      ],
+      "exposed": false
+    },
+    "context": {
+      "type": "url",
+      "value": [
+        "../API/bpm/userTask/{{taskId}}/context"
+      ],
+      "exposed": false
+    },
+    "pedido": {
+      "type": "url",
+      "value": [
+        "../{{context.pedido_ref.link}}"
+      ],
+      "exposed": false
+    },
+    "submitError": {
+      "type": "json",
+      "value": [
+        "null"
+      ],
+      "exposed": false
+    }
+  },
+  "assets": [],
+  "inactiveAssets": [],
+  "webResources": [],
+  "hasValidationError": false
+}

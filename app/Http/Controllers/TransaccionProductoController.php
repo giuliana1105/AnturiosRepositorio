@@ -43,7 +43,7 @@ class TransaccionProductoController extends Controller
         $pendientes = TransaccionProducto::where('estado', 'PENDIENTE')->count();
         $finalizadas = TransaccionProducto::where('estado', 'FINALIZADA')->count();
 
-        $transacciones = $query->orderBy('created_at', 'desc')->paginate(10);
+        $transacciones = $query->orderByDesc('created_at')->orderByDesc('id')->paginate(10);
 
         return view('transaccionProducto.index', compact('transacciones', 'pendientes', 'finalizadas', 'search', 'estado'));
     }

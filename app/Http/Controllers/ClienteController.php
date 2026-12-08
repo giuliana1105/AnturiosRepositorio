@@ -45,7 +45,8 @@ class ClienteController extends Controller
                 });
             })
             ->withCount('ventas')
-            ->orderBy('id', 'desc');
+            ->orderByDesc('created_at')
+            ->orderByDesc('id');
 
         $clientes = $clientesQuery->paginate(10);
 
@@ -306,7 +307,11 @@ class ClienteController extends Controller
 
     public function show($id)
     {
-        $cliente = Cliente::with(['ventas.bodega', 'ventas.detalles'])->findOrFail($id);
+        $cliente = Cliente::with([
+            'ventas' => fn ($query) => $query->orderByDesc('created_at')->orderByDesc('id'),
+            'ventas.bodega',
+            'ventas.detalles',
+        ])->findOrFail($id);
         $totalComprado = $cliente->ventas->sum('total_venta');
         
         return view('clientes.show', compact('cliente', 'totalComprado'));

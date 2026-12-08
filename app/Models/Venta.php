@@ -29,7 +29,8 @@ class Venta extends Model
 
     public function abonos()
     {
-        return $this->hasMany(\App\Models\Abono::class, 'venta_id');
+        return $this->hasMany(\App\Models\Abono::class, 'venta_id')
+            ->orderByDesc('created_at')->orderByDesc('id');
     }
 
     /**

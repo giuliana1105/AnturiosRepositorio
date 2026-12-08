@@ -34,7 +34,7 @@ class BodegaController extends Controller
             $query->whereRaw('LOWER(nombrebodega) LIKE ?', ["%{$lower}%"]);
         }
 
-        $bodegas = $query->orderBy('nombrebodega', 'ASC')->paginate(10)->appends($request->query());
+        $bodegas = $query->orderByDesc('created_at')->orderByDesc('idbodega')->paginate(10)->appends($request->query());
         $totalBodegas = Bodega::count();
         $totalEmpleados = \App\Models\Empleado::count();
 
@@ -59,6 +59,8 @@ public function stockPdf($id)
         ->where('pb.bodega_id', $id)
         ->groupBy('p.codigo', 'p.nombre', 'p.descripcion', 'p.tipoempaque')
         ->havingRaw('SUM(CASE WHEN pb.es_devolucion = false THEN pb.cantidad ELSE 0 END) - SUM(CASE WHEN pb.es_devolucion = true THEN pb.cantidad ELSE 0 END) > 0')
+        ->orderByRaw('MAX(pb.created_at) DESC')
+        ->orderByDesc('p.codigo')
         ->get()
         ->map(fn($row) => [
             'codigo'      => $row->codigo,
@@ -126,6 +128,8 @@ public function stockPdf($id)
             ->where('pb.bodega_id', $id)
             ->groupBy('p.codigo', 'p.nombre', 'p.descripcion', 'p.tipoempaque')
             ->havingRaw('SUM(CASE WHEN pb.es_devolucion = false THEN pb.cantidad ELSE 0 END) - SUM(CASE WHEN pb.es_devolucion = true THEN pb.cantidad ELSE 0 END) > 0')
+            ->orderByRaw('MAX(pb.created_at) DESC')
+            ->orderByDesc('p.codigo')
             ->get()
             ->map(fn($row) => [
                 'codigo'      => $row->codigo,
@@ -146,6 +150,8 @@ public function stockPdf($id)
                 'productos_bodega.cantidad',
                 'productos_bodega.fecha'
             )
+            ->orderByDesc('productos_bodega.created_at')
+            ->orderByDesc('productos_bodega.id')
             ->get();
 
         $devueltos = DB::table('productos_bodega')
@@ -158,6 +164,8 @@ public function stockPdf($id)
                 'productos_bodega.cantidad',
                 'productos_bodega.fecha'
             )
+            ->orderByDesc('productos_bodega.created_at')
+            ->orderByDesc('productos_bodega.id')
             ->get();
 
         return view('home.bodega', compact('bodega', 'productosEnBodega', 'productos', 'devueltos'));

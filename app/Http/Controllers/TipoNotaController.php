@@ -112,8 +112,9 @@ public function index(Request $request)
     }
 
     $tipoNotas = $query
-        ->orderBy('created_at', 'desc')
-        ->orderBy('codigo', 'desc')
+        ->orderByDesc('created_at')
+        ->orderByRaw('LENGTH(codigo) DESC')
+        ->orderByDesc('codigo')
         ->paginate(10)
         ->appends($request->all());
 

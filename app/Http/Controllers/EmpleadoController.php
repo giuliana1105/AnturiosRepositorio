@@ -44,7 +44,7 @@ class EmpleadoController extends Controller
             $query->where('idbodega', $bodegaFilter);
         }
 
-        $empleados = $query->orderBy('nombreemp', 'asc')->paginate(10)->appends($request->query());
+        $empleados = $query->orderByDesc('created_at')->orderByDesc('nro_identificacion')->paginate(10)->appends($request->query());
 
         // Datos para KPIs y filtros
         $totalEmpleados = Empleado::count();

@@ -48,6 +48,7 @@ class BodegaAsignadaAccessTest extends TestCase
             $table->integer('cantidad');
             $table->date('fecha');
             $table->boolean('es_devolucion');
+            $table->timestamps();
         });
 
         DB::table('bodegas')->insert([

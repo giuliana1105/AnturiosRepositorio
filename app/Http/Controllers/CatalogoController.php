@@ -21,7 +21,7 @@ class CatalogoController extends Controller
         if (Producto::count() === 0) {
             $productosMapeados = self::getDemoProducts();
         } else {
-            $productosDB = Producto::orderBy('nombre', 'ASC')->get();
+            $productosDB = Producto::orderByDesc('created_at')->orderByDesc('codigo')->get();
             $productosMapeados = $productosDB->map(function($producto) {
                 $meta = self::getProductMeta($producto->nombre, $producto->descripcion);
                 $producto->meta_categoria = $meta['categoria'];

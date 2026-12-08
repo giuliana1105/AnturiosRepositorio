@@ -36,7 +36,7 @@ class UserController extends Controller
             });
         }
 
-        $users = $query->orderBy('name', 'asc')->paginate(10)->appends($request->query());
+        $users = $query->orderByDesc('created_at')->orderByDesc('id')->paginate(10)->appends($request->query());
         $roles = Role::orderBy('name')->get();
 
         $totalUsuarios = User::count();

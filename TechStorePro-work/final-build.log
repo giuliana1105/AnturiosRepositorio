@@ -1,0 +1,302 @@
+Acceso denegado.
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] techstorepro-final-parent                                          [pom]
+[INFO] techstorepro-final-bdm-parent                                      [pom]
+[INFO] techstorepro-final-bdm-model                                       [jar]
+[INFO] TechStorePro                                                       [jar]
+[INFO] techstorepro-final-bdm-dao-client                                  [jar]
+[INFO] 
+[INFO] -------------< com.techstorepro:techstorepro-final-parent >-------------
+[INFO] Building techstorepro-final-parent 1.0.0                           [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (enforce-maven) @ techstorepro-final-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- bonita-project:2.1.2:validate (validate-artifacts) @ techstorepro-final-parent ---
+[INFO] 
+[INFO] --- flatten:1.7.2:flatten (flatten) @ techstorepro-final-parent ---
+[INFO] Generating flattened POM of project com.techstorepro:techstorepro-final-parent:pom:1.0.0...
+[INFO] Project POM file not updated to point to the flattened POM due to 'pom' packaging
+[INFO] 
+[INFO] -----------< com.techstorepro:techstorepro-final-bdm-parent >-----------
+[INFO] Building techstorepro-final-bdm-parent 1.0.0                       [2/5]
+[INFO]   from bdm\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (enforce-maven) @ techstorepro-final-bdm-parent ---
+[INFO] 
+[INFO] --- bonita-project:2.1.2:validate (validate-artifacts) @ techstorepro-final-bdm-parent ---
+[INFO] Executing XML validation on BDM
+[INFO] File 'bom.xml' is valid
+[INFO] 
+[INFO] --- flatten:1.7.2:flatten (flatten) @ techstorepro-final-bdm-parent ---
+[INFO] Generating flattened POM of project com.techstorepro:techstorepro-final-bdm-parent:pom:1.0.0...
+[INFO] Project POM file not updated to point to the flattened POM due to 'pom' packaging
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ techstorepro-final-bdm-parent ---
+[INFO] 
+[INFO] -----------< com.techstorepro:techstorepro-final-bdm-model >------------
+[INFO] Building techstorepro-final-bdm-model 1.0.0                        [3/5]
+[INFO]   from bdm\model\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (enforce-maven) @ techstorepro-final-bdm-model ---
+[INFO] 
+[INFO] --- bonita-project:2.1.2:validate (validate-artifacts) @ techstorepro-final-bdm-model ---
+[INFO] 
+[INFO] --- bonita-project:2.1.2:generate-bdm-model (generate-bdm-model-sources) @ techstorepro-final-bdm-model ---
+[INFO] Generating Business Data Model sources...
+[INFO] Business Data Model model sources generation completed in PT-0.7857242S.
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ techstorepro-final-bdm-model ---
+[INFO] Source directory: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\model\target\generated-sources\java added.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ techstorepro-final-bdm-model ---
+[INFO] skip non existing resourceDirectory C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\model\src\main\resources
+[INFO] 
+[INFO] --- flatten:1.7.2:flatten (flatten) @ techstorepro-final-bdm-model ---
+[INFO] Generating flattened POM of project com.techstorepro:techstorepro-final-bdm-model:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ techstorepro-final-bdm-model ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ techstorepro-final-bdm-model ---
+[INFO] skip non existing resourceDirectory C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\model\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ techstorepro-final-bdm-model ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ techstorepro-final-bdm-model ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ techstorepro-final-bdm-model ---
+[INFO] Building jar: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\model\target\techstorepro-final-bdm-model-1.0.0.jar
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ techstorepro-final-bdm-model ---
+[INFO] Building jar: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\model\target\techstorepro-final-bdm-model-1.0.0-sources.jar
+[INFO] 
+[INFO] --- assembly:3.6.0:single (bdm-descriptor-archive) @ techstorepro-final-bdm-model ---
+[INFO] Building zip: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\model\target\techstorepro-final-bdm-model-1.0.0-descriptor.zip
+[INFO] 
+[INFO] ----------------< com.techstorepro:techstorepro-final >-----------------
+[INFO] Building TechStorePro 1.0.0                                        [4/5]
+[INFO]   from app\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (enforce-maven) @ techstorepro-final ---
+[INFO] 
+[INFO] --- bonita-project:2.1.2:validate (validate-artifacts) @ techstorepro-final ---
+[INFO] Executing UID Pages validation
+[INFO] UID artifact 'tspConfirmar' is valid
+[INFO] UID artifact 'tspCorregir' is valid
+[INFO] UID artifact 'tspCotizar' is valid
+[INFO] UID artifact 'tspDespachar' is valid
+[INFO] UID artifact 'tspInicio' is valid
+[INFO] UID artifact 'tspPreparar' is valid
+[INFO] UID artifact 'tspRecibir' is valid
+[INFO] UID artifact 'tspRevisar' is valid
+[INFO] UID artifact 'tspStock' is valid
+[INFO] 
+[INFO] --- gplus:4.2.1:execute (bonita-project-properties) @ techstorepro-final ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 3.0.25 to perform execute.
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (add-source-folder) @ techstorepro-final ---
+[INFO] Source directory: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\app\src-groovy added.
+[INFO] Source directory: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\app\target\generated-groovy-sources added.
+[INFO] 
+[INFO] --- gplus:4.2.1:execute (generate-application-properties) @ techstorepro-final ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 3.0.25 to perform execute.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ techstorepro-final ---
+[INFO] skip non existing resourceDirectory C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\app\src\main\resources
+[INFO] 
+[INFO] --- bonita-project:2.1.2:copy-provided-pages (process-bonita-artifacts) @ techstorepro-final ---
+[INFO] 
+[INFO] >>> bonita-project:2.1.2:business-archive (process-bonita-artifacts) > :analyze @ techstorepro-final >>>
+[INFO] 
+[INFO] --- bonita-project:2.1.2:analyze (analyze) @ techstorepro-final ---
+[INFO] === 0 Connector definitions found ===
+[INFO] === 0 Connector implementations found ===
+[INFO] === 0 Actor filter definitions found ===
+[INFO] === 0 Actor filter implementations found ===
+[INFO] === 0 Pages found ===
+[INFO] === 0 Forms found
+[INFO] === 0 Rest API Extensions found ===
+[INFO] === 0 Themes found ===
+[INFO] === 1 Application Descriptors found ===
+[INFO] Bonita Administrator Application-8.0 in org.bonitasoft.web.application:bonita-admin-application:10.4.0:application
+[INFO] 
+[INFO] <<< bonita-project:2.1.2:business-archive (process-bonita-artifacts) < :analyze @ techstorepro-final <<<
+[INFO] 
+[INFO] 
+[INFO] --- bonita-project:2.1.2:business-archive (process-bonita-artifacts) @ techstorepro-final ---
+[INFO] Building GestionPedidosTechStorePro-1.0 (TechStorePro-1.0.proc)...
+[INFO] Adding actor mapping...
+[INFO] Adding process definition...
+[INFO] Building page tspCorregir...
+[WARNING] form <tspCorregir> has no localization.json file.
+[INFO] Building page tspConfirmar...
+[WARNING] form <tspConfirmar> has no localization.json file.
+[INFO] Building page tspRecibir...
+[WARNING] form <tspRecibir> has no localization.json file.
+[INFO] Building page tspRevisar...
+[WARNING] form <tspRevisar> has no localization.json file.
+[INFO] Building page tspCotizar...
+[WARNING] form <tspCotizar> has no localization.json file.
+[INFO] Building page tspStock...
+[WARNING] form <tspStock> has no localization.json file.
+[INFO] Building page tspPreparar...
+[WARNING] form <tspPreparar> has no localization.json file.
+[INFO] Building page tspDespachar...
+[WARNING] form <tspDespachar> has no localization.json file.
+[INFO] Building page tspInicio...
+[WARNING] form <tspInicio> has no localization.json file.
+[INFO] Adding BPMN2 model...
+[INFO] Adding custom groovy scripts in classpath...
+[INFO] No custom groovy script to compile found.
+[INFO] Writing bar file GestionPedidosTechStorePro--1.0.bar in C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\app\target\processes
+[INFO] 
+[INFO] Building Bonita Configuration archive...
+[WARNING] No configuration found for local environment.
+[INFO] 
+[INFO] --- bonita-project:2.1.2:uid-page (process-bonita-artifacts) @ techstorepro-final ---
+[INFO] 
+[INFO] --- bonita-project:2.1.2:merge-configuration (process-bonita-artifacts) @ techstorepro-final ---
+[INFO] Skipped. C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\.bcd_configurations\parameters-local.yml parameters file not found.
+[INFO] 
+[INFO] --- flatten:1.7.2:flatten (flatten) @ techstorepro-final ---
+[INFO] Generating flattened POM of project com.techstorepro:techstorepro-final:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ techstorepro-final ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ techstorepro-final ---
+[INFO] skip non existing resourceDirectory C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\app\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ techstorepro-final ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ techstorepro-final ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- gplus:4.2.1:execute (generate-classpath-assembly) @ techstorepro-final ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 3.0.25 to perform execute.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ techstorepro-final ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\app\target\techstorepro-final-1.0.0.jar
+[INFO] 
+[INFO] --- assembly:3.6.0:single (application-archive) @ techstorepro-final ---
+[INFO] Building zip: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\app\target\techstorepro-final-1.0.0-local.zip
+[INFO] 
+[INFO] --- assembly:3.6.0:single (application-classpath) @ techstorepro-final ---
+[INFO] Reading assembly descriptor: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\app\target/assemblies/classpath-assembly.xml
+[WARNING] The following patterns were never triggered in this artifact exclusion filter:
+o  'org.bonitasoft.engine:bonita-common'
+o  'com.bonitasoft.engine:bonita-common-sp'
+o  'org.bonitasoft.engine:bonita-server'
+o  'com.bonitasoft.engine:bonita-server-sp'
+
+[INFO] Copying files to C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\app\target\classpath
+[INFO] 
+[INFO] ---------< com.techstorepro:techstorepro-final-bdm-dao-client >---------
+[INFO] Building techstorepro-final-bdm-dao-client 1.0.0                   [5/5]
+[INFO]   from bdm\dao-client\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (enforce-maven) @ techstorepro-final-bdm-dao-client ---
+[INFO] 
+[INFO] --- bonita-project:2.1.2:validate (validate-artifacts) @ techstorepro-final-bdm-dao-client ---
+[INFO] 
+[INFO] --- bonita-project:2.1.2:generate-bdm-dao-client (generate-bdm-dao-sources) @ techstorepro-final-bdm-dao-client ---
+[INFO] Generating Business Data Model sources...
+[INFO] Business Data Model model sources generation completed in PT-0.1456488S.
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ techstorepro-final-bdm-dao-client ---
+[INFO] Source directory: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\dao-client\target\generated-sources\java added.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ techstorepro-final-bdm-dao-client ---
+[INFO] skip non existing resourceDirectory C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\dao-client\src\main\resources
+[INFO] 
+[INFO] --- flatten:1.7.2:flatten (flatten) @ techstorepro-final-bdm-dao-client ---
+[INFO] Generating flattened POM of project com.techstorepro:techstorepro-final-bdm-dao-client:jar:1.0.0...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ techstorepro-final-bdm-dao-client ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ techstorepro-final-bdm-dao-client ---
+[INFO] skip non existing resourceDirectory C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\dao-client\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ techstorepro-final-bdm-dao-client ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ techstorepro-final-bdm-dao-client ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ techstorepro-final-bdm-dao-client ---
+[INFO] Building jar: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\dao-client\target\techstorepro-final-bdm-dao-client-1.0.0.jar
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ techstorepro-final-bdm-dao-client ---
+[INFO] Building jar: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\dao-client\target\techstorepro-final-bdm-dao-client-1.0.0-sources.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (shade-client-resources) @ techstorepro-final-bdm-dao-client ---
+[INFO] Including org.bonitasoft.engine.data:bonita-business-data-client-resources:jar:10.4.0 in the shaded jar.
+[INFO] Including org.bonitasoft.engine:bonita-client:jar:10.4.0 in the shaded jar.
+[INFO] Excluding com.techstorepro:techstorepro-final-bdm-model:jar:1.0.0 from the shaded jar.
+[INFO] Excluding org.javassist:javassist:jar:3.27.0-GA from the shaded jar.
+[INFO] Excluding org.bonitasoft.engine:bonita-common:jar:10.4.0 from the shaded jar.
+[INFO] Excluding org.bonitasoft.engine:bonita-business-archive:jar:1.2.2 from the shaded jar.
+[INFO] Excluding org.bonitasoft.engine:bonita-process-definition-model:jar:1.2.2 from the shaded jar.
+[INFO] Excluding org.bonitasoft.engine:bonita-form-mapping-model:jar:1.2.2 from the shaded jar.
+[INFO] Excluding javax.xml.bind:jaxb-api:jar:2.3.1 from the shaded jar.
+[INFO] Excluding org.glassfish.jaxb:jaxb-runtime:jar:2.3.1 from the shaded jar.
+[INFO] Excluding org.glassfish.jaxb:txw2:jar:2.3.1 from the shaded jar.
+[INFO] Excluding com.sun.istack:istack-commons-runtime:jar:3.0.7 from the shaded jar.
+[INFO] Excluding org.jvnet.staxex:stax-ex:jar:1.8 from the shaded jar.
+[INFO] Excluding com.sun.xml.fastinfoset:FastInfoset:jar:1.2.15 from the shaded jar.
+[INFO] Excluding org.glassfish.hk2:osgi-resource-locator:jar:2.4.0 from the shaded jar.
+[INFO] Excluding org.bonitasoft.engine:bonita-business-object-model:jar:1.2.2 from the shaded jar.
+[INFO] Excluding org.bonitasoft.engine:bonita-profile-model:jar:1.2.2 from the shaded jar.
+[INFO] Excluding org.bonitasoft.engine:bonita-common-artifacts-model:jar:1.2.2 from the shaded jar.
+[INFO] Excluding org.bonitasoft.engine:bonita-organization-model:jar:1.2.2 from the shaded jar.
+[INFO] Excluding org.bonitasoft.engine:bonita-application-model:jar:1.2.2 from the shaded jar.
+[INFO] Excluding com.fasterxml.jackson.core:jackson-databind:jar:2.20.0 from the shaded jar.
+[INFO] Excluding com.fasterxml.jackson.core:jackson-core:jar:2.20.0 from the shaded jar.
+[INFO] Excluding org.slf4j:slf4j-api:jar:1.7.36 from the shaded jar.
+[INFO] Excluding com.fasterxml.jackson.core:jackson-annotations:jar:2.20 from the shaded jar.
+[INFO] Excluding com.sun.activation:jakarta.activation:jar:1.2.2 from the shaded jar.
+[INFO] Excluding org.apache.httpcomponents:httpclient:jar:4.5.14 from the shaded jar.
+[INFO] Excluding org.apache.httpcomponents:httpcore:jar:4.4.16 from the shaded jar.
+[INFO] Excluding commons-logging:commons-logging:jar:1.2 from the shaded jar.
+[INFO] Excluding commons-codec:commons-codec:jar:1.11 from the shaded jar.
+[INFO] Excluding com.thoughtworks.xstream:xstream:jar:1.4.21 from the shaded jar.
+[INFO] Excluding io.github.x-stream:mxparser:jar:1.2.2 from the shaded jar.
+[INFO] Excluding xmlpull:xmlpull:jar:1.1.3.1 from the shaded jar.
+[INFO] Excluding org.apache.httpcomponents:httpmime:jar:4.5.14 from the shaded jar.
+[INFO] Dependency-reduced POM written at: C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\dao-client\dependency-reduced-pom.xml
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\dao-client\target\techstorepro-final-bdm-dao-client-1.0.0.jar with C:\Users\giuli\Documents\TESIS\ProyectoTesis\AnturiosRepositorio\TechStorePro-work\package\bdm\dao-client\target\techstorepro-final-bdm-dao-client-1.0.0-shaded.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for techstorepro-final-parent 1.0.0:
+[INFO] 
+[INFO] techstorepro-final-parent .......................... SUCCESS [  6.436 s]
+[INFO] techstorepro-final-bdm-parent ...................... SUCCESS [  1.025 s]
+[INFO] techstorepro-final-bdm-model ....................... SUCCESS [  7.497 s]
+[INFO] TechStorePro ....................................... SUCCESS [ 22.361 s]
+[INFO] techstorepro-final-bdm-dao-client .................. SUCCESS [  2.371 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  40.583 s
+[INFO] Finished at: 2026-12-07T22:55:10-05:00
+[INFO] ------------------------------------------------------------------------

@@ -22,7 +22,7 @@ class RoleController extends Controller
     public function index()
     {
         $roles = Role::with(['permissions' => fn ($query) => $query->where('name', '!=', 'ver_ventas')])
-            ->withCount('users')->paginate(10);
+            ->withCount('users')->orderByDesc('created_at')->orderByDesc('id')->paginate(10);
         $rolesProtegidos = $this->rolesProtegidos;
         $totalPermisos = Permission::where('name', '!=', 'ver_ventas')->count();
         $totalUsuarios = User::count();

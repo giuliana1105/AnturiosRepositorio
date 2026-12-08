@@ -62,8 +62,10 @@
             <div class="cp-field-row">
                 <div class="cp-field">
                     <label for="password"><i class="fas fa-key"></i> Nueva Contraseña</label>
-                    <input type="password" name="password" id="password" required 
+                    <input type="password" name="password" id="password"
+                           class="@error('password') cp-input-error @enderror" required
                            placeholder="Mínimo 8 caracteres">
+                    <small class="cp-hint">Debe ser diferente de tu contraseña actual.</small>
                 </div>
                 <div class="cp-field">
                     <label for="password_confirmation"><i class="fas fa-lock"></i> Confirmar</label>

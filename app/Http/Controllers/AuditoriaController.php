@@ -22,7 +22,7 @@ class AuditoriaController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Auditoria::with('user')->orderBy('created_at', 'desc');
+        $query = Auditoria::with('user')->orderByDesc('created_at')->orderByDesc('id');
 
         // Filtro por usuario
         if ($request->filled('user_id')) {

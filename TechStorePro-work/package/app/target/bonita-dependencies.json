@@ -1,0 +1,25 @@
+{
+  "connectorImplementations" : [ ],
+  "filterImplementations" : [ ],
+  "connectorDefinitions" : [ ],
+  "filterDefinitions" : [ ],
+  "restApiExtensions" : [ ],
+  "pages" : [ ],
+  "forms" : [ ],
+  "themes" : [ ],
+  "applicationDescriptors" : [ {
+    "displayName" : "Bonita Administrator Application",
+    "version" : "8.0",
+    "description" : "This application allows to deploy and manage all the elements of Bonita projects.",
+    "profile" : "Administrator",
+    "appToken" : "adminAppBonita",
+    "artifact" : {
+      "groupId" : "org.bonitasoft.web.application",
+      "artifactId" : "bonita-admin-application",
+      "version" : "10.4.0",
+      "classifier" : "application",
+      "file" : "C:\\Users\\giuli\\.m2\\repository\\org\\bonitasoft\\web\\application\\bonita-admin-application\\10.4.0\\bonita-admin-application-10.4.0-application.zip"
+    }
+  } ],
+  "issues" : [ ]
+}

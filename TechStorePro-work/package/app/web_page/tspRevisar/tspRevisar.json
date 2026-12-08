@@ -1,0 +1,572 @@
+{
+  "id": "tspRevisar",
+  "name": "tspRevisar",
+  "type": "form",
+  "uuid": "2f09a430-493e-4c57-9d3c-4fef182428fa",
+  "modelVersion": "2.6",
+  "lastUpdate": 1796701038997,
+  "description": "Registre el motivo de la decisión. El cliente verá la nota si debe corregir el pedido.",
+  "rows": [
+    [
+      {
+        "type": "formContainer",
+        "dimension": {
+          "xs": 12
+        },
+        "propertyValues": {
+          "cssClasses": {
+            "type": "constant",
+            "value": ""
+          },
+          "hidden": {
+            "type": "constant",
+            "value": false
+          }
+        },
+        "reference": "9affcf61-e801-470f-a659-03f8876b20cf",
+        "hasValidationError": false,
+        "id": "pbFormContainer",
+        "container": {
+          "type": "container",
+          "dimension": {
+            "xs": 12
+          },
+          "propertyValues": {},
+          "reference": "ec369b4b-1d36-44be-9e7b-6be370838a42",
+          "hasValidationError": false,
+          "id": "pbContainer",
+          "rows": [
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "level": {
+                    "type": "constant",
+                    "value": "Level 2"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "Revisar pedido"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  }
+                },
+                "reference": "220a18ff-a25c-489b-810e-df114580a4ce",
+                "hasValidationError": false,
+                "id": "pbTitle",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "allowHtml": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "hidden": {
+                    "type": "expression",
+                    "value": "!formOutput._submitError.message"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": "alert alert-danger col-lg-6 col-lg-offset-3"
+                  },
+                  "label": {
+                    "type": "interpolation"
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "Registre el motivo de la decisión. El cliente verá la nota si debe corregir el pedido."
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 4
+                  }
+                },
+                "reference": "9f34e872-9452-4abb-93cd-4245f3250b12",
+                "hasValidationError": false,
+                "id": "pbText",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "allowHtml": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "hidden": {
+                    "type": "expression",
+                    "value": "!formOutput._submitError.message"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": "alert alert-danger col-lg-6 col-lg-offset-3"
+                  },
+                  "label": {
+                    "type": "interpolation"
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "Pedido {{pedido.persistenceId}} · {{pedido.sku}} × {{pedido.cantidad}} | Estado: {{pedido.estado}}\nDirección: {{pedido.direccion}} | Total: {{pedido.total | currency:\"USD \"}} | Nota: {{pedido.nota}} | Guía: {{pedido.guia}}"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 4
+                  }
+                },
+                "reference": "0903b5d8-5d97-4938-86d1-13ba453f003b",
+                "hasValidationError": false,
+                "id": "pbText",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "id": "pbSelect",
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "reference": "ec3026ca-065d-4f0d-bb42-c0a9142b819e",
+                "hasValidationError": false,
+                "propertyValues": {
+                  "label": {
+                    "type": "interpolation",
+                    "value": "Decisión"
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 1
+                  },
+                  "required": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "availableValues": {
+                    "type": "variable",
+                    "value": "decisionOpciones"
+                  },
+                  "displayedKey": {
+                    "type": "constant",
+                    "value": "label"
+                  },
+                  "returnedKey": {
+                    "type": "constant",
+                    "value": "value"
+                  },
+                  "value": {
+                    "type": "variable",
+                    "value": "formInput.decision"
+                  },
+                  "placeholder": {
+                    "type": "interpolation",
+                    "value": "Seleccione una opción"
+                  }
+                }
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 1
+                  },
+                  "readOnly": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "label": {
+                    "type": "interpolation",
+                    "value": "Motivo o nota de revisión"
+                  },
+                  "placeholder": {
+                    "type": "constant"
+                  },
+                  "type": {
+                    "type": "constant",
+                    "value": "text"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "value": {
+                    "type": "variable",
+                    "value": "formInput.nota"
+                  },
+                  "required": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "minLength": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "maxLength": {
+                    "type": "constant",
+                    "value": 255
+                  },
+                  "debounce": {
+                    "type": "constant",
+                    "value": 0
+                  },
+                  "min": {
+                    "type": "constant"
+                  },
+                  "max": {
+                    "type": "constant"
+                  },
+                  "step": {
+                    "type": "constant",
+                    "value": 1
+                  }
+                },
+                "reference": "9731f6de-1e3b-4ed2-9745-ad7af8cc4cf5",
+                "hasValidationError": false,
+                "id": "pbInput",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "removeItem": {
+                    "type": "variable"
+                  },
+                  "hidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": ""
+                  },
+                  "buttonStyle": {
+                    "type": "constant",
+                    "value": "primary"
+                  },
+                  "label": {
+                    "type": "interpolation",
+                    "value": "Completar tarea"
+                  },
+                  "dataToSend": {
+                    "type": "expression",
+                    "value": "formOutput"
+                  },
+                  "dataFromError": {
+                    "type": "variable",
+                    "value": "submitError"
+                  },
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "collectionPosition": {
+                    "type": "constant"
+                  },
+                  "targetUrlOnSuccess": {
+                    "type": "interpolation",
+                    "value": "/bonita/apps/user-app/"
+                  },
+                  "action": {
+                    "type": "constant",
+                    "value": "Submit task"
+                  },
+                  "collectionToModify": {
+                    "type": "variable"
+                  },
+                  "valueToAdd": {
+                    "type": "expression"
+                  },
+                  "disabled": {
+                    "type": "expression",
+                    "value": "$form.$invalid"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "center"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "assign": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "url": {
+                    "type": "interpolation"
+                  },
+                  "responseStatusCode": {
+                    "type": "variable"
+                  },
+                  "dataFromSuccess": {
+                    "type": "variable"
+                  },
+                  "closeOnSuccess": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "modalId": {
+                    "type": "constant",
+                    "value": ""
+                  }
+                },
+                "reference": "a6707230-57e1-4005-946b-d0c1b5112ff9",
+                "hasValidationError": false,
+                "id": "pbButton",
+                "description": ""
+              }
+            ],
+            [
+              {
+                "type": "component",
+                "dimension": {
+                  "md": 12,
+                  "sm": 12,
+                  "xs": 12,
+                  "lg": 12
+                },
+                "propertyValues": {
+                  "allowHTML": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "allowHtml": {
+                    "type": "constant",
+                    "value": false
+                  },
+                  "labelHidden": {
+                    "type": "constant",
+                    "value": true
+                  },
+                  "hidden": {
+                    "type": "expression",
+                    "value": "!submitError"
+                  },
+                  "cssClasses": {
+                    "type": "constant",
+                    "value": "alert alert-danger col-lg-6 col-lg-offset-3"
+                  },
+                  "label": {
+                    "type": "interpolation"
+                  },
+                  "text": {
+                    "type": "interpolation",
+                    "value": "{{submitError.message}} {{submitError.explanations.join(\" \")}}"
+                  },
+                  "alignment": {
+                    "type": "constant",
+                    "value": "left"
+                  },
+                  "dimension": {
+                    "type": "constant",
+                    "value": 12
+                  },
+                  "labelPosition": {
+                    "type": "constant",
+                    "value": "top"
+                  },
+                  "labelWidth": {
+                    "type": "constant",
+                    "value": 4
+                  }
+                },
+                "reference": "7d297753-ba6c-4a43-ada0-a1d152b2fe58",
+                "hasValidationError": false,
+                "id": "pbText",
+                "description": ""
+              }
+            ]
+          ]
+        }
+      }
+    ]
+  ],
+  "variables": {
+    "formInput": {
+      "type": "json",
+      "value": [
+        "{\"decision\":null,\"nota\":null}"
+      ],
+      "exposed": false
+    },
+    "formOutput": {
+      "type": "expression",
+      "value": [
+        "return $data.formInput;"
+      ],
+      "exposed": false
+    },
+    "taskId": {
+      "type": "urlparameter",
+      "value": [
+        "id"
+      ],
+      "exposed": false
+    },
+    "context": {
+      "type": "url",
+      "value": [
+        "../API/bpm/userTask/{{taskId}}/context"
+      ],
+      "exposed": false
+    },
+    "pedido": {
+      "type": "url",
+      "value": [
+        "../{{context.pedido_ref.link}}"
+      ],
+      "exposed": false
+    },
+    "decisionOpciones": {
+      "type": "json",
+      "value": [
+        "[{\"value\":\"APROBAR\",\"label\":\"Aprobar revisión\"},{\"value\":\"CORREGIR\",\"label\":\"Pedir corrección\"},{\"value\":\"RECHAZAR\",\"label\":\"Rechazar\"}]"
+      ],
+      "exposed": false
+    },
+    "submitError": {
+      "type": "json",
+      "value": [
+        "null"
+      ],
+      "exposed": false
+    }
+  },
+  "assets": [],
+  "inactiveAssets": [],
+  "webResources": [],
+  "hasValidationError": false
+}

@@ -26,7 +26,7 @@ Route::get('/catalogo', [CatalogoController::class, 'index'])->name('catalogo.in
 
 // 🔹 Ruta para la página de inicio de sesión
 Route::get('/login', function () {
-    $productosDestacados = \App\Models\Producto::take(6)->get()->map(function($p) {
+    $productosDestacados = \App\Models\Producto::orderByDesc('created_at')->orderByDesc('codigo')->take(6)->get()->map(function($p) {
         $meta = \App\Http\Controllers\CatalogoController::getProductMeta($p->nombre, $p->descripcion);
         $p->meta_categoria = $meta['categoria'];
         $p->meta_icono = $meta['icono'];
